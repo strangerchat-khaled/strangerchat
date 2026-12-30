@@ -83,12 +83,12 @@ th{color:var(--muted);font-size:12px;text-transform:uppercase}
 const $ = id => document.getElementById(id);
 let token = localStorage.getItem('sc_admin_token') || '';
 const REASONS = {
-  minor_safety:['Sexual content involving minors','crit'],
-  sexual_unwanted:['Unwanted sexual content','high'],
-  harassment:['Harassment / abuse','high'],
+  minor_safety:['Seems under 18','crit'],
+  sexual_unwanted:['Sexual or inappropriate','high'],
+  harassment:['Rude or harassing','high'],
   hate_speech:['Hate speech',''],
   threats:['Threats / violence','high'],
-  spam_scam:['Spam / scam',''],
+  spam_scam:['Spam, scams or ads',''],
   personal_data:['Asked for personal data',''],
   impersonation:['Impersonation',''],
   self_harm:['Encouraging self-harm','high'],
