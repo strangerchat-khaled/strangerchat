@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moderation — StrangerChat Admin</title>
+<style>
+:root{--primary:#33251b;--pink:#a63a70;--accent:#f5c451;--surface:#fbf5eb;--card:#fffdf8;--line:#e3d4bd;--muted:#6e5847;--err:#ba1a1a;--errbg:#ffdad6;--ok:#1b6b46;--okbg:#e1f2e8}
+*{box-sizing:border-box}body{margin:0;background:var(--surface);color:var(--primary);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:20px}
+h1{font-size:26px;margin:6px 0 4px}h1 .p{color:var(--pink)}
+.sub{color:var(--muted);font-size:14px;margin-bottom:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}
+input,select{padding:11px 13px;border-radius:11px;border:1px solid var(--line);background:var(--card);color:var(--primary);font:inherit}
+label{font-size:13px;font-weight:700;color:var(--muted);display:block;margin-bottom:6px}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--primary);border-radius:10px;padding:9px 14px;font-weight:700;cursor:pointer;font:inherit}
+.btn:hover{filter:brightness(.97)}
+.btn.primary{background:var(--accent);border-color:transparent}
+.btn.danger{background:var(--err);color:#fff;border-color:transparent}
+.btn.small{padding:6px 10px;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:16px}
+.stat{text-align:center}
+.stat .n{font-size:30px;font-weight:800}
+.stat .l{color:var(--muted);font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.4px}
+.chip{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:800;background:#f2e7d5}
+.chip.crit{background:var(--err);color:#fff}.chip.high{background:var(--accent)}
+.chip.st-pending{background:var(--errbg)}.chip.st-actioned{background:var(--okbg)}.chip.st-dismissed{background:#e7e0d4;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-size:12px;text-transform:uppercase}
+.mono{font-family:ui-monospace,monospace;font-size:12.5px;word-break:break-all}
+.transcript{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:8px;max-height:220px;overflow:auto;font-size:13px;line-height:1.6}
+.transcript .rep{color:var(--err);font-weight:700}
+.row-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.note{background:var(--errbg);border-radius:12px;padding:12px 14px;font-size:13.5px;line-height:1.6;margin-bottom:14px}
+.tabs{display:flex;gap:8px;margin-bottom:14px}
+.tabs .btn.active{background:var(--primary);color:var(--surface)}
+.empty{color:var(--muted);text-align:center;padding:26px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>🛠️ Moderation <span class="p">Dashboard</span></h1>
+  <div class="sub">Reports, auto-ban review, manual bans. Dev password is <b>admin123</b> — set <span class="mono">ADMIN_PASSWORD</span> in production.</div>
+
+  <div class="card" id="loginCard">
+    <label for="pw">Admin password</label>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <input type="password" id="pw" placeholder="••••••••" style="flex:1;min-width:200px">
+      <button class="btn primary" id="loginBtn">Log in</button>
+    </div>
+    <p id="loginErr" style="color:var(--err);font-weight:700"></p>
+  </div>
+
+  <div id="dash" hidden>
+    <div class="note">⚠️ <b>Enforcement ladder (auto):</b> minor-safety → instant 30d ban · 3 distinct reporters/24h → 24h ban · 5 distinct/7d → 7d ban · repeat after ban → escalate → permanent. Manual bans below override everything.</div>
+    <div class="stats">
+      <div class="card stat"><div class="n" id="stOnline">–</div><div class="l">Online</div></div>
+      <div class="card stat"><div class="n" id="stQueued">–</div><div class="l">Queued</div></div>
+      <div class="card stat"><div class="n" id="stChats">–</div><div class="l">Active chats</div></div>
+      <div class="card stat"><div class="n" id="stChatsToday">–</div><div class="l">Chats today</div></div>
+      <div class="card stat"><div class="n" id="stPending">–</div><div class="l">Pending reports</div></div>
+      <div class="card stat"><div class="n" id="stBans">–</div><div class="l">Active bans</div></div>
+    </div>
+
+    <div class="tabs">
+      <button class="btn active" id="tabReports">🚩 Reports</button>
+      <button class="btn" id="tabBans">⛔ Bans</button>
+      <button class="btn" id="refreshBtn">🔄 Refresh</button>
+      <select id="statusFilter" title="Filter by status">
+        <option value="">All statuses</option><option value="pending">Pending</option><option value="actioned">Actioned</option><option value="dismissed">Dismissed</option>
+      </select>
+      <button class="btn" id="logoutBtn" style="margin-inline-start:auto">Log out</button>
+    </div>
+
+    <div id="reportsView"></div>
+    <div id="bansView" hidden></div>
+  </div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+let token = localStorage.getItem('sc_admin_token') || '';
+const REASONS = {
+  minor_safety:['Sexual content involving minors','crit'],
+  sexual_unwanted:['Unwanted sexual content','high'],
+  harassment:['Harassment / abuse','high'],
+  hate_speech:['Hate speech',''],
+  threats:['Threats / violence','high'],
+  spam_scam:['Spam / scam',''],
+  personal_data:['Asked for personal data',''],
+  impersonation:['Impersonation',''],
+  self_harm:['Encouraging self-harm','high'],
+  other:['Other','']
+};
+async function api(path, opts={}){
+  const res = await fetch(path, { headers:{ 'Content-Type':'application/json', 'Authorization':'Bearer '+token }, ...opts });
+  if(res.status===401){ showLogin(); throw new Error('unauthorized'); }
+  return res.json();
+}
+function esc(s){ const d=document.createElement('div'); d.textContent=String(s??''); return d.innerHTML; }
+function fmt(ts){ if(!ts) return 'Permanent'; return new Date(ts).toLocaleString(); }
+function short(id){ return String(id||'').slice(0,10)+'…'; }
+
+function showLogin(){ $('dash').hidden=true; $('loginCard').hidden=false; }
+function showDash(){ $('loginCard').hidden=true; $('dash').hidden=false; loadAll(); }
+$('loginBtn').onclick = async ()=>{
+  const pw = $('pw').value;
+  const res = await fetch('/api/admin/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:pw})});
+  if(!res.ok){ $('loginErr').textContent='Wrong password.'; return; }
+  const data = await res.json(); token = data.token; localStorage.setItem('sc_admin_token', token);
+  $('loginErr').textContent=''; showDash();
+};
+$('pw').addEventListener('keydown', e=>{ if(e.key==='Enter') $('loginBtn').click(); });
+$('logoutBtn').onclick = ()=>{ token=''; localStorage.removeItem('sc_admin_token'); showLogin(); };
+
+let view='reports';
+$('tabReports').onclick=()=>{ view='reports'; $('tabReports').classList.add('active'); $('tabBans').classList.remove('active'); $('reportsView').hidden=false; $('bansView').hidden=true; $('statusFilter').hidden=false; loadReports(); };
+$('tabBans').onclick=()=>{ view='bans'; $('tabBans').classList.add('active'); $('tabReports').classList.remove('active'); $('reportsView').hidden=true; $('bansView').hidden=false; $('statusFilter').hidden=true; loadBans(); };
+$('refreshBtn').onclick=loadAll;
+$('statusFilter').onchange=loadReports;
+
+async function loadAll(){ try{ await loadOverview(); if(view==='reports') await loadReports(); else await loadBans(); }catch(e){} }
+async function loadOverview(){
+  const o = await api('/api/admin/overview');
+  $('stOnline').textContent=o.online; $('stQueued').textContent=o.queued;
+  $('stChats').textContent=o.activeChats; $('stChatsToday').textContent=o.chatsToday;
+  $('stPending').textContent=o.reportsPending; $('stBans').textContent=o.bansActive;
+}
+async function loadReports(){
+  const st = $('statusFilter').value;
+  const list = await api('/api/admin/reports'+(st?'?status='+st:''));
+  const box = $('reportsView');
+  if(!list.length){ box.innerHTML='<div class="card empty">No reports 🎉</div>'; return; }
+  box.innerHTML='';
+  list.forEach(r=>{
+    const [label,sev] = REASONS[r.reason] || [r.reason,''];
+    const card=document.createElement('div'); card.className='card';
+    const bansCount = null;
+    card.innerHTML = `
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <span class="chip ${sev}">${esc(label)}</span>
+        <span class="chip st-${esc(r.status)}">${esc(r.status)}</span>
+        <span style="color:var(--muted);font-size:12.5px">${esc(new Date(r.createdAt).toLocaleString())} · ${esc(r.source||'user')}</span>
+      </div>
+      <div style="margin-top:10px;font-size:13.5px;line-height:1.7">
+        <b>Reported:</b> <span class="mono">${esc(short(r.reportedVisitorId))}</span> (${esc(r.reportedCountry||'?')})<br>
+        <b>Reporter:</b> <span class="mono">${esc(short(r.reporterVisitorId))}</span> (${esc(r.reporterCountry||'?')})
+        ${r.details?'<br><b>Details:</b> '+esc(r.details):''}
+      </div>
+      ${r.transcript && r.transcript.length ? '<details style="margin-top:8px"><summary style="cursor:pointer;font-weight:700">Conversation evidence ('+r.transcript.length+' msgs)</summary><div class="transcript">'+
+        r.transcript.map(m=>'<div><span class="'+(m.from==='reported'?'rep':'')+'">'+(m.from==='reported'?'REPORTED':'reporter')+':</span> '+esc(m.text)+'</div>').join('')+'</div></details>' : '<div style="color:var(--muted);font-size:13px;margin-top:6px">No transcript snapshot.</div>'}
+      <div class="row-actions">
+        <button class="btn small danger" data-ban="24">Ban 24h</button>
+        <button class="btn small danger" data-ban="168">Ban 7 days</button>
+        <button class="btn small danger" data-ban="720">Ban 30 days</button>
+        <button class="btn small danger" data-ban="permanent">Ban permanent</button>
+        <button class="btn small" data-act="actioned">Mark actioned</button>
+        <button class="btn small" data-act="dismissed">Dismiss</button>
+      </div>`;
+    card.querySelectorAll('[data-ban]').forEach(b=>{
+      b.onclick=async()=>{
+        const v=b.dataset.ban;
+        await api('/api/admin/bans',{method:'POST',body:JSON.stringify({reportId:r.id, durationHours: v==='permanent'?null:Number(v), reason:'manual:'+r.reason})});
+        await api('/api/admin/reports/'+r.id,{method:'PATCH',body:JSON.stringify({status:'actioned'})});
+        loadAll();
+      };
+    });
+    card.querySelectorAll('[data-act]').forEach(b=>{
+      b.onclick=async()=>{ await api('/api/admin/reports/'+r.id,{method:'PATCH',body:JSON.stringify({status:b.dataset.act})}); loadAll(); };
+    });
+    box.appendChild(card);
+  });
+}
+async function loadBans(){
+  const list = await api('/api/admin/bans');
+  const box = $('bansView');
+  if(!list.length){ box.innerHTML='<div class="card empty">No bans recorded.</div>'; return; }
+  const now=Date.now();
+  let html='<div class="card"><table><thead><tr><th>Visitor</th><th>Reason</th><th>By</th><th>Until</th><th></th></tr></thead><tbody>';
+  list.sort((a,b)=>b.createdAt-a.createdAt).forEach(b=>{
+    const active = !b.until || b.until>now;
+    html += `<tr><td class="mono">${esc(short(b.visitorId))}<br><span style="color:var(--muted)">fp: ${esc((b.fpHash||'').slice(0,10))}</span></td>
+      <td>${esc(b.reason)}${b.reportId?'<br><span class="mono" style="color:var(--muted)">report '+esc(short(b.reportId))+'</span>':''}</td>
+      <td>${esc(b.createdBy)}</td><td>${active?esc(fmt(b.until)):'<span style="color:var(--muted)">expired</span>'}</td>
+      <td>${active?`<button class="btn small" data-unban="${esc(b.id)}">Unban</button>`:''}</td></tr>`;
+  });
+  html+='</tbody></table></div>';
+  box.innerHTML=html;
+  box.querySelectorAll('[data-unban]').forEach(btn=>{
+    btn.onclick=async()=>{ await api('/api/admin/bans/'+btn.dataset.unban,{method:'DELETE'}); loadAll(); };
+  });
+}
+// boot: try stored token
+if(token){ api('/api/admin/overview').then(()=>showDash()).catch(()=>showLogin()); }
+</script>
+</body>
+</html>
