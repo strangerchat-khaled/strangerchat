@@ -73,6 +73,13 @@ footer.site .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;j
 footer.site nav{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
 footer.site button.link{background:none;border:0;color:var(--on-variant);font-weight:600;padding:0;font-size:13.5px}
 footer.site button.link:hover{color:var(--on-surface)}
+.questions{border-top:1px solid var(--outline)}
+.questions-in{max-width:1040px;width:100%;margin:0 auto;padding:38px 20px 48px}
+.questions h2{font-size:27px;margin:0 0 26px;letter-spacing:-.3px}
+.q-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px 56px}
+.q-item h3{font-size:16px;margin:0 0 7px;font-weight:700}
+.q-item p{margin:0;font-size:14.5px;line-height:1.6;color:var(--on-variant)}
+@media (max-width:767px){.q-grid{grid-template-columns:1fr;gap:22px}.questions h2{font-size:24px}}
 .lang-link{font-weight:700!important;color:var(--primary-text)!important}
 
 /* bubbles shared */
@@ -143,7 +150,7 @@ footer.site button.link:hover{color:var(--on-surface)}
 .mobile-tabs{display:none}
 .topbar{height:64px;flex:none;display:flex;align-items:center;gap:12px;padding:0 16px;border-bottom:1px solid var(--outline);background:var(--surface)}
 .topbar .who{display:flex;align-items:center;gap:11px;min-width:0;flex:1}
-.flag-av{position:relative;width:42px;height:42px;flex:none;border-radius:50%;background:var(--low);border:1px solid var(--outline);display:flex;align-items:center;justify-content:center;font-size:23px;overflow:visible}
+.flag-av{position:relative;width:42px;height:42px;flex:none;border-radius:50%;background:var(--low);border:1px solid var(--outline);display:flex;align-items:center;justify-content:center;font-size:31px;overflow:hidden;line-height:1}
 .flag-av .pdot{position:absolute;bottom:0;inset-inline-end:0;width:11px;height:11px;border-radius:50%;background:#1d9d63;border:2px solid var(--surface)}
 .flag-av .pdot.off{background:var(--on-variant)}
 .who .nm{font-size:17px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -236,7 +243,7 @@ html[dir="rtl"] .input-flex input{padding:0 14px 0 46px}
 .profile-searching .ring{width:80px;height:80px;border-radius:50%;background:var(--container);color:var(--on-variant);display:flex;align-items:center;justify-content:center}
 .profile-searching .rt{font-size:18px;font-weight:600}
 .profile-main{display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:16px}
-.big-flag{position:relative;width:92px;height:92px;border-radius:50%;background:var(--low);border:1px solid var(--outline);display:flex;align-items:center;justify-content:center;font-size:54px;overflow:visible}
+.big-flag{position:relative;width:92px;height:92px;border-radius:50%;background:var(--low);border:1px solid var(--outline);display:flex;align-items:center;justify-content:center;font-size:76px;overflow:hidden;line-height:1}
 .big-flag .pdot{position:absolute;bottom:4px;inset-inline-end:4px;width:16px;height:16px;border-radius:50%;background:#1d9d63;border:3px solid var(--lowest)}
 .big-flag .pdot.off{background:var(--on-variant)}
 .profile-main .pn{font-size:20px;font-weight:700;margin-top:12px}
@@ -253,6 +260,103 @@ html[dir="rtl"] .input-flex input{padding:0 14px 0 46px}
 .block-row-btn .bt{color:var(--error);font-weight:700;font-size:15px}
 .block-row-btn .bd{color:var(--on-variant);font-size:13px;line-height:1.45;margin-top:2px}
 .block-row-btn.sure .bt{text-decoration:underline}
+
+/* games popover (Invite them to play) */
+.games-pop{position:absolute;bottom:calc(100% + 10px);left:76px;width:344px;max-width:calc(100vw - 24px);max-height:72dvh;overflow-y:auto;overscroll-behavior:contain;background:var(--lowest);border:1px solid var(--outline);border-radius:16px;box-shadow:0 18px 44px rgba(51,37,27,.25);padding:14px;z-index:95}
+html[dir="rtl"] .games-pop{left:auto;right:76px}
+.games-pop h3{margin:0 0 8px;font-size:15px}
+.gp-group{font-size:10.5px;font-weight:800;letter-spacing:.8px;color:var(--on-variant);margin:12px 2px 7px}
+.gp-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.gp-tile{position:relative;border:1px solid transparent;border-radius:12px;padding:10px 4px 8px;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:11.5px;font-weight:600;line-height:1.2;color:#33251b;min-height:74px}
+html.dark .gp-tile{color:var(--on-surface)}
+.gp-tile:hover{filter:brightness(.96)}
+.gp-tile .gi{font-size:25px;line-height:1.15}
+.gp-c0{background:#fdeeda}.gp-c1{background:#fdf3d7}.gp-c2{background:#e2f4ea}.gp-c3{background:#ece7fb}
+.gp-c4{background:#fdeef4}.gp-c5{background:#f3e9d8}.gp-c6{background:#e0f0fa}.gp-c7{background:#fdeeda}
+html.dark .gp-c0,html.dark .gp-c7{background:#3a2d1d}html.dark .gp-c1{background:#3a3320}html.dark .gp-c2{background:#1d3327}
+html.dark .gp-c3{background:#2b2540}html.dark .gp-c4{background:#40222e}html.dark .gp-c5{background:#362a1e}html.dark .gp-c6{background:#1d2f3d}
+.gp-badge{position:absolute;top:5px;inset-inline-end:5px;background:var(--primary);color:var(--on-primary);font-size:10px;font-weight:800;border-radius:999px;padding:1px 6px}
+.gp-new{position:absolute;top:5px;inset-inline-start:5px;background:#d84f8f;color:#fff;font-size:9.5px;font-weight:800;border-radius:5px;padding:1px 5px}
+.gp-mode{display:flex;align-items:center;gap:11px;width:100%;text-align:start;background:none;border:1px solid var(--outline);border-radius:12px;padding:11px 13px;margin-bottom:8px;color:var(--on-surface)}
+.gp-mode:hover{border-color:var(--on-surface)}
+.gp-mode .gi{font-size:24px}
+.gp-mode .mn{font-weight:700;font-size:14.5px}
+.gp-mode .mb{font-size:12.5px;color:var(--on-variant)}
+.gp-mode .mm{font-size:11.5px;font-weight:700;color:var(--primary-text)}
+.gp-back{background:none;border:0;color:var(--on-variant);font-weight:700;font-size:13px;padding:2px 0 8px}
+/* in-game boards */
+.prompt-box{text-align:center;background:var(--low);border:1px solid var(--outline);border-radius:14px;padding:14px;margin:8px auto;max-width:520px}
+.prompt-box .pq{font-size:16px;line-height:1.5}
+.choice-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:10px 0}
+.choice-btn{min-width:150px;max-width:100%;border:1px solid var(--outline);background:var(--lowest);border-radius:12px;padding:13px 16px;font-weight:700;font-size:15px;color:var(--on-surface)}
+.choice-btn:hover{border-color:var(--on-surface)}
+.choice-btn.sel{background:var(--accent);color:#33251b;border-color:transparent}
+.choice-btn:disabled{opacity:.75}
+.pick-grid{display:grid;gap:5px;justify-content:center;margin:10px auto;width:max-content;max-width:100%}
+.pick-grid button{border:1px solid var(--outline);background:var(--surface);border-radius:9px;font-weight:700;color:var(--on-surface);display:flex;align-items:center;justify-content:center}
+.pick-grid button.done{opacity:.35}
+.pick-grid button:disabled{cursor:default}
+.pairs-grid{display:grid;gap:6px;justify-content:center;margin:10px auto;width:max-content}
+.pairs-grid button{width:52px;height:52px;font-size:25px;border-radius:11px;border:1px solid var(--outline);background:var(--surface);display:flex;align-items:center;justify-content:center}
+.pairs-grid button.matched{background:var(--success-bg)}
+.pairs-grid button:disabled{cursor:default}
+.num-grid{display:grid;grid-template-columns:repeat(5,52px);gap:6px;justify-content:center;margin:10px auto;max-height:240px;overflow-y:auto;padding:4px}
+.num-grid button{height:44px;font-size:15px;border-radius:10px;border:1px solid var(--outline);background:var(--surface);font-weight:700;color:var(--on-surface)}
+.num-grid button.done{opacity:.3}
+.num-grid button:disabled{cursor:default}
+.four-board{display:grid;grid-template-columns:repeat(7,44px);gap:5px;justify-content:center;margin:8px auto}
+.four-board .cell{width:44px;height:44px;border-radius:50%;background:var(--container);border:1px solid var(--outline);display:flex;align-items:center;justify-content:center;font-size:24px}
+.four-cols{display:grid;grid-template-columns:repeat(7,44px);gap:5px;justify-content:center;margin:4px auto}
+.four-cols button{height:30px;border-radius:8px;border:1px solid var(--outline);background:var(--lowest);color:var(--on-surface);font-weight:800}
+.four-cols button:disabled{opacity:.4}
+.sea-boards{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin:8px 0}
+.sea-board{display:grid;grid-template-columns:repeat(6,38px);gap:4px}
+.sea-board button{width:38px;height:38px;border-radius:8px;border:1px solid var(--outline);background:var(--surface);font-size:16px;color:var(--on-surface)}
+.sea-board button.ship{background:#bfe3cf}
+.sea-board button.hit{background:#f6c0c0}
+.sea-board button.miss{background:var(--container);opacity:.7}
+.sea-board button:disabled{cursor:default}
+.sea-cap{font-size:12px;font-weight:800;color:var(--on-variant);text-align:center;margin-bottom:5px;letter-spacing:.4px}
+.story-seq{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;font-size:32px;line-height:1.25;min-height:44px;padding:6px 0}
+.story-pick{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin-top:8px}
+.story-pick button{width:44px;height:44px;font-size:23px;border-radius:10px;border:1px solid var(--outline);background:var(--surface)}
+.big-action{min-width:170px;height:58px;border-radius:14px;border:0;background:var(--accent);color:#33251b;font-size:18px;font-weight:800;padding:0 26px}
+.big-action:disabled{background:var(--container);color:var(--on-variant)}
+.tap-ring{width:104px;height:104px;border-radius:50%;background:var(--pink-soft);border:2px solid var(--primary-text);margin:10px auto;display:flex;align-items:center;justify-content:center;font-size:38px;cursor:pointer}
+.glass-wrap{position:relative;width:120px;height:170px;margin:12px auto;border:2px solid var(--outline);border-top:0;border-radius:6px 6px 14px 14px;background:var(--lowest);overflow:hidden}
+.glass-fill{position:absolute;bottom:0;left:0;right:0;background:#7fc4e8}
+.glass-line{position:absolute;left:0;right:0;border-top:2px dashed var(--error)}
+.lane-track{position:relative;width:190px;height:210px;margin:10px auto;background:var(--low);border:1px solid var(--outline);border-radius:12px;overflow:hidden}
+.lane-sep{position:absolute;top:0;bottom:0;width:1px;background:var(--outline)}
+.lane-obstacle{position:absolute;left:8px;right:8px;height:26px;border-radius:7px;background:var(--error);opacity:.85}
+.lane-player{position:absolute;width:44px;height:44px;border-radius:50%;background:var(--accent);border:2px solid #33251b;display:flex;align-items:center;justify-content:center;font-size:21px;transition:left .18s}
+.lane-btns{display:flex;gap:8px;justify-content:center;margin:8px 0}
+.lane-btns button{width:64px;height:46px;border-radius:10px;border:1px solid var(--outline);background:var(--lowest);font-size:19px;color:var(--on-surface)}
+.lane-btns button.on{background:var(--accent);color:#33251b;border-color:transparent}
+.flash-grid{display:grid;gap:6px;justify-content:center;margin:10px auto;width:max-content}
+.flash-grid button{width:54px;height:54px;border-radius:12px;border:1px solid var(--outline);background:var(--surface);font-size:20px;color:var(--on-surface)}
+.flash-grid button.lit{background:var(--accent)}
+.flash-grid button.hit{background:var(--success-bg)}
+.qa-list{text-align:start;max-width:520px;margin:8px auto;display:flex;flex-direction:column;gap:6px;max-height:190px;overflow-y:auto}
+.qa-list .qa{background:var(--low);border:1px solid var(--outline);border-radius:10px;padding:8px 12px;font-size:14px}
+.qa-list .qa b{color:var(--primary-text)}
+.stmt-btn{display:block;width:100%;text-align:start;margin:8px auto;max-width:520px;background:var(--lowest);border:1px solid var(--outline);border-radius:12px;padding:13px 16px;font-size:15px;color:var(--on-surface)}
+.stmt-btn:hover{border-color:var(--on-surface)}
+.stmt-btn.lie{border-color:var(--error);background:var(--error-bg)}
+.timer-big{font-size:34px;font-weight:800;text-align:center;font-variant-numeric:tabular-nums;margin:8px 0}
+friend-invite-banner{}
+.friend-invite{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:180;background:var(--lowest);border:1px solid var(--outline);border-radius:16px;box-shadow:0 18px 44px rgba(51,37,27,.3);padding:14px 16px;display:flex;align-items:center;gap:12px;max-width:calc(100vw - 24px)}
+.goal-row{margin-bottom:12px}
+.goal-row .gr-top{display:flex;justify-content:space-between;font-size:13.5px;font-weight:700;margin-bottom:5px}
+.goal-track{height:9px;border-radius:99px;background:var(--container);overflow:hidden}
+.goal-fill{height:100%;background:var(--accent);border-radius:99px}
+@media (max-width:767px){
+  .games-pop{left:12px;right:12px;width:auto}
+  html[dir="rtl"] .games-pop{left:12px;right:12px}
+  .pairs-grid button{width:46px;height:46px;font-size:22px}
+  .num-grid{grid-template-columns:repeat(5,48px)}
+}
+
 /* modal */
 .modal-backdrop{position:fixed;inset:0;background:rgba(38,26,18,.55);z-index:120;display:flex;align-items:center;justify-content:center;padding:16px}
 .modal{background:var(--lowest);color:var(--on-surface);border-radius:18px;max-width:560px;width:100%;max-height:86dvh;overflow-y:auto;padding:22px}
@@ -302,6 +406,11 @@ textarea.text-input{resize:vertical;line-height:1.6}
   .mobile-tabs{display:flex;align-items:center;gap:2px;padding:8px 10px;border-bottom:1px solid var(--outline);background:var(--surface);flex:none;overflow-x:auto}
   .mtab{display:inline-flex;align-items:center;gap:7px;border:0;background:none;color:var(--on-surface);font-size:14px;font-weight:500;padding:8px 13px;border-radius:999px;white-space:nowrap}
   .mtab.on{background:var(--accent);color:#33251b;font-weight:700}
+  @media (max-width:480px){
+    .mobile-tabs{padding:8px 6px;gap:1px}
+    .mtab{font-size:12.5px;padding:7px 8px;gap:5px}
+    .mtab .ic{width:15px;height:15px}
+  }
   .keep-circle{display:inline-flex}
   .main-action .kbd{display:none}
   .main-action{min-width:64px;padding:0 12px}
@@ -383,17 +492,30 @@ textarea.text-input{resize:vertical;line-height:1.6}
       </div>
     </div>
   </section>
+  <section class="questions" id="questions">
+    <div class="questions-in">
+      <h2 data-i18n="questionsTitle">Questions</h2>
+      <div class="q-grid">
+        <div class="q-item"><h3 data-i18n="q1">What is StrangerChat?</h3><p data-i18n="q1a">A free website where two strangers chat one-on-one. Press start and you are matched at random with someone else who is online, anywhere in the world.</p></div>
+        <div class="q-item"><h3 data-i18n="q2">Do I need an account?</h3><p data-i18n="q2a">No. There is no sign-up, no name and no profile. Open the page, press start and say hi.</p></div>
+        <div class="q-item"><h3 data-i18n="q3">Are my chats saved?</h3><p data-i18n="q3a">No. Messages are passed between the two of you and never stored on our servers. Chats where you both wrote are kept on your own device for 7 days. The one exception: if you report someone, a copy of that conversation is sent with the report as evidence.</p></div>
+        <div class="q-item"><h3 data-i18n="q4">What games can we play?</h3><p data-i18n="q4a">Lots — tic-tac-toe, four in a row, rock paper scissors, would you rather, sea battle, number hunt and more, right inside the chat.</p></div>
+        <div class="q-item"><h3 data-i18n="q5">What if someone is rude?</h3><p data-i18n="q5a">Press Skip to move on, or use the flag to report and block them. You will not be matched with someone you reported again, and repeat offenders are banned.</p></div>
+        <div class="q-item"><h3 data-i18n="q6">Who can use it?</h3><p data-i18n="q6a">Adults only: you must be 18 or older to use StrangerChat.</p></div>
+      </div>
+    </div>
+  </section>
+
 </main>
 
 <footer class="site">
   <div class="wrap">
-    <span>© 2026 StrangerChat · <span data-i18n="footer18">18+ only</span></span>
+    <span data-i18n="footerMsg">Messages are passed between the two of you and never stored.</span>
     <nav>
       <button class="link" data-legal="terms" data-i18n="terms">Terms</button>
       <button class="link" data-legal="privacy" data-i18n="privacy">Privacy</button>
       <button class="link" data-legal="safety" data-i18n="support">Support</button>
       <button class="link" id="langToggleFooter">العربية</button>
-      <a href="/admin" style="text-decoration:none;font-weight:600" data-i18n="admin">Moderation</a>
     </nav>
   </div>
 </footer>
@@ -409,6 +531,7 @@ textarea.text-input{resize:vertical;line-height:1.6}
     <div class="letter-card">
       <div class="field-label" style="margin-top:0" data-i18n="writeLetter">Write a letter</div>
       <textarea class="text-input" id="letterInput" rows="4" maxlength="1000" data-i18n-ph="letterPh" placeholder="Write a letter for a stranger…"></textarea>
+      <label class="pref-row" style="margin-top:10px"><span data-i18n="allowReply">Allow one reply</span><input type="checkbox" id="letterAllowReply" checked></label>
       <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px">
         <span class="small-note" id="letterCount">0 / 1000</span>
         <button class="btn accent" id="leaveLetterBtn" data-i18n="leaveLetter">Leave it for the next stranger</button>
@@ -428,9 +551,20 @@ textarea.text-input{resize:vertical;line-height:1.6}
             <button class="btn dark" id="keepLetterBtn">💛 <span data-i18n="keepLetter">Keep this letter</span></button>
           </div>
           <p class="small-note" id="keptNote" hidden></p>
+          <div id="replyBox" hidden>
+            <div class="field-label" data-i18n="writeReply">Write one reply</div>
+            <textarea class="text-input" id="replyInput" rows="3" maxlength="1000" data-i18n-ph="replyPh" placeholder="Write a reply…"></textarea>
+            <button class="btn dark" id="sendReplyBtn" style="margin-top:10px">✉️ <span data-i18n="sendReply">Send reply</span></button>
+          </div>
         </div>
       </div>
       <button class="btn accent" id="readLetterBtn" style="margin-top:10px">✉️ <span data-i18n="readALetter">Read a letter</span></button>
+    </div>
+
+    <div class="letter-card">
+      <div class="field-label" style="margin-top:0" data-i18n="yourLetters">Your letters</div>
+      <p class="small-note" id="myLettersEmpty" data-i18n="yourLettersEmpty">Letters you leave will appear here, with their one reply if someone writes back.</p>
+      <div id="myLettersList"></div>
     </div>
   </div>
 </main>
@@ -507,7 +641,18 @@ textarea.text-input{resize:vertical;line-height:1.6}
             <button data-meet="anywhere" class="on" data-i18n="anywhere">Anywhere</button>
             <button data-meet="same" data-i18n="myCountryFirst">My country first</button>
           </div>
-          <label class="pref-row"><span data-i18n="showCountry">Show my country</span><input type="checkbox" id="prefShow" checked></label>
+          <div class="field-label" data-i18n="meetRegion">Region</div>
+          <select class="text-input" id="prefRegion">
+            <option value="anywhere" data-i18n="anywhere">Anywhere</option>
+            <option value="mena">Middle East &amp; North Africa</option>
+            <option value="africa">Africa</option>
+            <option value="europe">Europe</option>
+            <option value="asia">Asia</option>
+            <option value="namerica">North America</option>
+            <option value="samerica">South America</option>
+            <option value="oceania">Oceania</option>
+          </select>
+          <label class="pref-row" style="margin-top:12px"><span data-i18n="showCountry">Show my country</span><input type="checkbox" id="prefShow" checked></label>
           <div class="field-label" data-i18n="interests">Interests</div>
           <input class="text-input" id="interestInput" maxlength="30" data-i18n-ph="interestPh" placeholder="Add an interest, then press Enter">
           <div class="chips" id="interestChips"></div>
@@ -518,6 +663,8 @@ textarea.text-input{resize:vertical;line-height:1.6}
           <p class="small-note" id="passportCount" style="margin:2px 0 12px"></p>
           <div class="passport-grid" id="passportGrid"></div>
           <div class="panel-empty" id="passportEmpty" data-i18n="passportEmpty">People you have a good chat with will stamp your passport.</div>
+          <div class="field-label" data-i18n="goals">Goals</div>
+          <div id="passportGoals"></div>
         </section>
         <!-- Settings -->
         <section data-section="settings" hidden>
@@ -532,10 +679,6 @@ textarea.text-input{resize:vertical;line-height:1.6}
           <div class="field-label" data-i18n="blockedPeople">Blocked people</div>
           <div id="blockedList"></div>
           <p class="small-note" id="noBlockedTxt" data-i18n="noBlocked">Nobody blocked yet.</p>
-          <div class="field-label" data-i18n="testing">Testing</div>
-          <button class="row-btn danger-txt" id="resetIdentityBtn">🧪 <span data-i18n="resetId">Reset demo identity</span></button>
-          <p class="small-note" data-i18n="resetIdNote">Clears this browser's random ID. For local testing only — a real ban also sticks to a hashed network/device fingerprint.</p>
-          <a class="row-btn" href="/admin" style="text-decoration:none">🛠️ <span data-i18n="admin">Moderation</span></a>
         </section>
       </div>
     </aside>
@@ -642,6 +785,7 @@ textarea.text-input{resize:vertical;line-height:1.6}
           <button type="submit" class="send-btn" id="sendBtn" aria-label="Send message" title="Send message" disabled>
             <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
           </button>
+          <div class="games-pop" id="gamesPop" hidden></div>
           <div class="stickers-pop" id="stickersPop" role="dialog" aria-label="Stickers" hidden></div>
         </form>
       </section>
@@ -708,6 +852,12 @@ textarea.text-input{resize:vertical;line-height:1.6}
   </div>
 </div>
 
+<div class="friend-invite" id="friendInviteBanner" hidden>
+  <span style="font-size:26px" id="friendInviteFlag">🌍</span>
+  <span id="friendInviteText" style="font-weight:600;font-size:14.5px"></span>
+  <button class="btn accent" id="friendAcceptBtn">✅</button>
+  <button class="btn" id="friendDeclineBtn">✕</button>
+</div>
 <div id="toastBox"></div>
 <script src="/socket.io/socket.io.js"></script>
 <script>
@@ -796,7 +946,6 @@ const T = {
     passportEmpty:'People you have a good chat with will stamp your passport.',
     passportCount:n=>n===1?'1 country':`${n} countries`,
     language:'Language', darkMode:'Dark mode', blockedPeople:'Blocked people', noBlocked:'Nobody blocked yet.', unblock:'Unblock',
-    testing:'Testing', resetId:'Reset demo identity', resetIdNote:"Clears this browser's random ID. For local testing only — a real ban also sticks to a hashed network/device fingerprint.",
     home:'Home', close:'Close',
     pickGame:'Play a game together', ttt:'Tic-Tac-Toe', rps:'Rock Paper Scissors', guessGame:'Number Duel',
     accept:'Accept', decline:'Decline', rematch:'Rematch', closeGame:'Close game',
@@ -825,7 +974,63 @@ const T = {
     noLetters:'No letters waiting right now — leave the first one.', letterFrom:'A letter from {who}',
     letterLeft:'Your letter is on its way to the next stranger.', letterKept:'You kept this letter. It has been deleted from the service.',
     letterErr:'That letter could not be sent. Please try again.',
-    linkCopied:'Link copied.', shareText:'Two strangers, one chat — come say hi:'
+    linkCopied:'Link copied.', shareText:'Two strangers, one chat — come say hi:',
+    invitePlay:'Invite them to play', sentInviteWaiting:'Invite sent — waiting for them…',
+    getTalking:'GET TALKING', quickGames:'QUICK GAMES', beatScore:'BEAT THEIR SCORE',
+    wyrAsk:'Would you rather', orWord:'or',
+    roundOf:(a,b)=>`Round ${a} of ${b}`, matches:n=>n===1?'1 match':`${n} matches`,
+    pickOne:'Pick one', pickedSame:'You both picked the same!', pickedDiff:'You picked different ones.', nextRound:'Next →',
+    writeStmts:'Write two true things and one lie. Mark the lie — only you can see the mark.',
+    statementPh:'Write a statement…', sendStmts:'Send statements', guessLie:'One of these is a lie. Which one?',
+    fooled:'The lie wins this round!', youGotIt:'The lie was caught!', lieWas:'The lie is marked 🤥',
+    yourSecret:'Think of something — a person, place or thing. Type it secretly.',
+    secretPh:'Your secret word…', sendIt:'Send it',
+    waitingForAnswer:'Your question is with them…', waitingForQuestion:'Waiting for their question…',
+    askQ:'Ask a yes/no question…', askBtn:'Ask', guessIt:'Guess the word',
+    yes:'Yes', no:'No', closeAns:'Close',
+    questionsN:n=>`${n} of 20 questions asked`, wordWas:w=>`The word was: ${w}`,
+    storyTurn:'Your turn — add one emoji', storyDone:'Story complete!',
+    tapBeat:'Tap on the beat!', waitGreen:'Wait for green… then tap!', tapNow:'NOW — tap!',
+    yourTime:ms=>`Your time: ${(ms/1000).toFixed(2)}s`,
+    stopExact:sec=>`Stop the clock at exactly ${sec}s`, stopWord:'Stop!', youStopped:sec=>`You stopped at ${sec}s`,
+    stopAtLine:'Stop the pour right at the dashed line!', targetLine:'Target line', yourPct:'You stopped at',
+    pourTurn:'Your turn — pour a bit more', pourWord:'Pour',
+    cutHalf:'Slide the line to exactly halfway.', cutIt:'Cut!', yourCut:diff=>`Your cut was ${diff}% off half`,
+    choosePiece:'Pick your piece', leftPiece:'Left piece', rightPiece:'Right piece', pieceWas:p=>`Chooser got ${p}%`, youCut:'You',
+    dodgeHelp:'Switch lanes to dodge the red blocks. You both see the same blocks.',
+    hitsN:n=>n===1?'1 hit':`${n} hits`,
+    watchPattern:'Watch the pattern…', repeatPattern:'Your turn — repeat it', moves:'Moves',
+    findInOrder:n=>`Find ${n} next`, targetNumber:n=>`Find ${n} before they do!`, targetWas:n=>`It was ${n}`,
+    roundTimeout:'Time! Nobody got it.', scored:'Point',
+    attemptsN:n=>`${n} of 5 shots used`, bestDist:d=>d===0?'best: a bullseye! 🎯':`best: ${d} away`,
+    angle:'Angle', power:'Power', shoot:'Shoot!',
+    theirBoard:'THEIR BOARD', yourBoard:'YOUR BOARD',
+    yourTurnShot:'Your turn — tap a square to fire', theirTurnShot:'Waiting for their shot…',
+    meetRegion:'Region', goals:'Your goals',
+    goal1:'Meet 1 country', goal5:'Meet 5 countries', goal10:'Meet 10 countries', goal25:'Meet 25 countries',
+    goalChats10:'10 good chats', goalChats50:'50 good chats',
+    allowReply:'Allow one reply', writeReply:'Write one reply', replyPh:'Write a reply…', sendReply:'Send reply',
+    replySent:'Reply sent. They will see it with your letter.',
+    replyAlready:'This letter already has a reply.', repliesOff:'This writer turned replies off.',
+    yourLetters:'Your letters', yourLettersEmpty:'Letters you leave will appear here, with their one reply if someone writes back.',
+    deleteLetter:'Delete', letterReplyLabel:'Reply', noReplyYet:'No reply yet', letterKeptTag:'Kept by the reader — text deleted',
+    friendInvited:'Chat invite sent — waiting for your friend…',
+    friendWantsChat:who=>`${who} wants to chat with you`,
+    friendOffline:'Your friend is offline right now.', friendBusy:'Your friend is already in a chat.',
+    friendBusySelf:'You are already in a chat.', friendDeclined:'Your friend declined the chat.',
+    friendOnline:'Online', friendSearching:'Searching…', friendInChat:'In a chat', friendOfflineShort:'Offline',
+    chatNow:'Chat',
+    reconnectingLeft:n=>`Reconnecting… ${n}s`,
+    partnerReconnecting:'Stranger lost connection — waiting for them to reconnect…',
+    partnerBackSys:'Stranger is back.', youBackSys:'You are back in the chat.', resumeRoomLost:'That chat has ended.',
+    questionsTitle:'Questions',
+    q1:'What is StrangerChat?', q1a:'A free website where two strangers chat one-on-one. Press start and you are matched at random with someone else who is online, anywhere in the world.',
+    q2:'Do I need an account?', q2a:'No. There is no sign-up, no name and no profile. Open the page, press start and say hi.',
+    q3:'Are my chats saved?', q3a:'No. Messages are passed between the two of you and never stored on our servers. Chats where you both wrote are kept on your own device for 7 days. The one exception: if you report someone, a copy of that conversation is sent with the report as evidence.',
+    q4:'What games can we play?', q4a:'Lots — tic-tac-toe, four in a row, rock paper scissors, would you rather, sea battle, number hunt and more, right inside the chat.',
+    q5:'What if someone is rude?', q5a:'Press Skip to move on, or use the flag to report and block them. You will not be matched with someone you reported again, and repeat offenders are banned.',
+    q6:'Who can use it?', q6a:'Adults only: you must be 18 or older to use StrangerChat.',
+    footerMsg:'Messages are passed between the two of you and never stored.',
   },
   ar:{
     next:'التالي', onlineWord:'متصل', h1a:'غريبان.', h1b:'محادثة واحدة.',
@@ -866,7 +1071,6 @@ const T = {
     passportEmpty:'الناس اللي دردش معاهم دردشة كويسة هيختمولك جواز سفرك.',
     passportCount:n=>n===1?'بلد واحدة':`${n} بلاد`,
     language:'اللغة', darkMode:'الوضع الليلي', blockedPeople:'المحظورون', noBlocked:'مفيش حد محظور لسه.', unblock:'فك الحظر',
-    testing:'للتجربة', resetId:'تصفير هوية التجربة', resetIdNote:'بيمسح الرقم العشوائي بتاع المتصفح ده. للتجربة المحلية بس — الحظر الحقيقي بيلزق كمان على بصمة شبكة/جهاز مهشمة.',
     home:'الرئيسية', close:'قفل',
     pickGame:'العبوا لعبة سوا', ttt:'إكس أو', rps:'حجر ورقة مقص', guessGame:'تحدي الأرقام',
     accept:'قبول', decline:'رفض', rematch:'العب تاني', closeGame:'قفل اللعبة',
@@ -895,7 +1099,63 @@ const T = {
     noLetters:'مفيش جوابات مستنية دلوقتي — سيب أول واحد.', letterFrom:'جواب من {who}',
     letterLeft:'جوابك في طريقه للغريب الجاي.', letterKept:'احتفظت بالجواب. اتمسح من الخدمة.',
     letterErr:'الجواب ما تبعتش. حاول تاني.',
-    linkCopied:'اتنسخ اللينك.', shareText:'غريبان، محادثة واحدة — تعالى سلم:'
+    linkCopied:'اتنسخ اللينك.', shareText:'غريبان، محادثة واحدة — تعالى سلم:',
+    invitePlay:'ادعُه يلعب', sentInviteWaiting:'البعت الدعوة — مستني الرد…',
+    getTalking:'هيا نتكلم', quickGames:'ألعاب سريعة', beatScore:'تغلّب على نتيجته',
+    wyrAsk:'تختار إيه؟', orWord:'ولا',
+    roundOf:(a,b)=>`الجولة ${a} من ${b}`, matches:n=>n===1?'مطابقة واحدة':`${n} مطابقات`,
+    pickOne:'اختار واحدة', pickedSame:'انتوا الاتنين اخترتوا نفس الحاجة!', pickedDiff:'اخترتوا حاجات مختلفة.', nextRound:'اللي بعدها ←',
+    writeStmts:'اكتب حقيقتين وكذبة واحدة، وعلّم على الكذبة — محدش غيرك هيشوف العلامة.',
+    statementPh:'اكتب جملة…', sendStmts:'ابعت الجمل', guessLie:'واحدة من دول كذبة. ياتُرى أي واحدة؟',
+    fooled:'الكذبة كسبت الجولة دي!', youGotIt:'الكذبة اتكشفت!', lieWas:'الكذبة متعلم عليها 🤥',
+    yourSecret:'فكّر في حاجة — شخص أو مكان أو شيء. اكتبها بالسر.',
+    secretPh:'كلمتك السرية…', sendIt:'ابعتها',
+    waitingForAnswer:'سؤالك عندهم…', waitingForQuestion:'مستني سؤالهم…',
+    askQ:'اسأل سؤال آه/لأ…', askBtn:'اسأل', guessIt:'خمّن الكلمة',
+    yes:'آه', no:'لأ', closeAns:'قريب',
+    questionsN:n=>`${n} من 20 سؤال اتسأل`, wordWas:w=>`الكلمة كانت: ${w}`,
+    storyTurn:'دورك — ضيف إيموجي', storyDone:'القصة كملت!',
+    tapBeat:'دوّس على الإيقاع!', waitGreen:'استنى الأخضر… وبعدين دوّس!', tapNow:'دلوقتي — دوّس!',
+    yourTime:ms=>`وقتك: ${(ms/1000).toFixed(2)} ثانية`,
+    stopExact:sec=>`وقّف الساعة عند ${sec}s بالظبط`, stopWord:'وقّف!', youStopped:sec=>`وقّفت عند ${sec}s`,
+    stopAtLine:'وقّف الصب عند الخط المنقط بالظبط!', targetLine:'الخط المستهدف', yourPct:'وقّفت عند',
+    pourTurn:'دورك — صب شوية كمان', pourWord:'صب',
+    cutHalf:'حرّك الخط للنص بالظبط.', cutIt:'اقطع!', yourCut:diff=>`قطعك بعيد ${diff}% عن النص`,
+    choosePiece:'اختار قطعتك', leftPiece:'القطعة الشمال', rightPiece:'القطعة اليمين', pieceWas:p=>`اللي اختار أخذ ${p}%`, youCut:'أنت',
+    dodgeHelp:'بدّل الحارات عشان تتفادى الكتل الحمرا. انتوا الاتنين بتشوفوا نفس الكتل.',
+    hitsN:n=>n===1?'خبطه واحدة':`${n} خبطات`,
+    watchPattern:'بص على النقشة…', repeatPattern:'دورك — كررها', moves:'المحاولات',
+    findInOrder:n=>`دوّر على ${n} دلوقتي`, targetNumber:n=>`دوّر على ${n} قبله!`, targetWas:n=>`كان ${n}`,
+    roundTimeout:'الوقت خلص! محدش جابه.', scored:'نقطة',
+    attemptsN:n=>`${n} من 5 ضربات استُخدمت`, bestDist:d=>d===0?'أحسن: إصابة مباشرة! 🎯':`أحسن: بعيد ${d}`,
+    angle:'الزاوية', power:'القوة', shoot:'اضرب!',
+    theirBoard:'لوحته', yourBoard:'لوحتك',
+    yourTurnShot:'دورك — دوّس على مربع تضرب فيه', theirTurnShot:'مستني ضربته…',
+    meetRegion:'المنطقة', goals:'أهدافك',
+    goal1:'قابل بلد واحدة', goal5:'قابل 5 بلاد', goal10:'قابل 10 بلاد', goal25:'قابل 25 بلاد',
+    goalChats10:'10 دردشات حلوة', goalChats50:'50 دردشة حلوة',
+    allowReply:'اسمح برد واحد', writeReply:'اكتب رد واحد', replyPh:'اكتب رد…', sendReply:'ابعت الرد',
+    replySent:'الرد اتبعت. هيشوفه مع جوابك.',
+    replyAlready:'الجواب ده ليه رد خلاص.', repliesOff:'صاحب الجواب قافل الردود.',
+    yourLetters:'جواباتك', yourLettersEmpty:'الجوابات اللي بتسيبها هتظهر هنا، مع ردها الوحيد لو حد رد.',
+    deleteLetter:'امسح', letterReplyLabel:'الرد', noReplyYet:'لسه مفيش رد', letterKeptTag:'القارئ احتفظ بيه — النص اتمسح',
+    friendInvited:'بعتنا دعوة الشات — مستني صديقك…',
+    friendWantsChat:who=>`${who} عايز يدردش معاك`,
+    friendOffline:'صاحبك مش متصل دلوقتي.', friendBusy:'صاحبك في دردشة دلوقتي.',
+    friendBusySelf:'أنت أصلاً في دردشة.', friendDeclined:'صاحبك رفض الشات.',
+    friendOnline:'متصل', friendSearching:'بيدوّر…', friendInChat:'في دردشة', friendOfflineShort:'مش متصل',
+    chatNow:'دردش',
+    reconnectingLeft:n=>`بيعيد الاتصال… ${n}ث`,
+    partnerReconnecting:'الغريب اتقطع اتصاله — مستنيينه يرجع…',
+    partnerBackSys:'الغريب رجع.', youBackSys:'رجعت للدردشة.', resumeRoomLost:'الدردشة دي انتهت.',
+    questionsTitle:'أسئلة',
+    q1:'ما هو StrangerChat؟', q1a:'موقع مجاني بيخلي غريبين يدردشوا واحد-لواحد. دوس «ابدأ» وهتتقابل عشوائياً مع حد تاني متصل، من أي حتة في العالم.',
+    q2:'هل محتاج حساب؟', q2a:'لأ. مفيش تسجيل دخول ولا اسم ولا بروفايل. افتح الصفحة ودوس «ابدأ» وقول هاي.',
+    q3:'هل دردشاتي بتتحفظ؟', q3a:'لأ. الرسائل بتتمر بينك وبين الطرف التاني ومبتتخزنش على سيرفراتنا أبداً، والدردشات اللي الطرفين كتبوا فيها بتفضل على جهازك 7 أيام. الاستثناء الوحيد: لو بلغت عن حد، نسخة من المحادثة بتتبعت مع البلاغ كدليل.',
+    q4:'إيه الألعاب اللي نقدر نلعبها؟', q4a:'ألعاب كتير — إكس أو، أربعة في صف، حجر ورقة مقص، تحب ده ولا ده، معركة بحرية، صيد أرقام وغيرها — جوه الشات على طول.',
+    q5:'لو حد كان قليل الأدب؟', q5a:'دوس Skip وعدّي لغيره، أو استخدم العلم عشان تبلغ عنه وتحظره. عمرك ما هتتقابل مع اللي بلغت عنه تاني، والمخالفين المتكررين بيتحظروا.',
+    q6:'مين يقدر يستخدمه؟', q6a:'للكبار فقط: لازم يكون عندك 18 سنة أو أكتر عشان تستخدم StrangerChat.',
+    footerMsg:'الرسائل بتتمر بينك وبين الطرف التاني ومبتتخزنش أبداً.',
   }
 };
 const t = k => (T[lang] && T[lang][k]) !== undefined ? T[lang][k] : (T.en[k] !== undefined ? T.en[k] : k);
@@ -943,6 +1203,7 @@ $('meetSeg').addEventListener('click', e=>{
   store.set('sc_pref_same', b.dataset.meet==='same'); queueRefreshIfSearching();
 });
 $('prefShow').addEventListener('change', e=>{ store.set('sc_pref_show', e.target.checked); queueRefreshIfSearching(); });
+$('prefRegion').addEventListener('change', e=>{ store.set('sc_pref_region', e.target.value); queueRefreshIfSearching(); });
 function renderBlocked(){
   const list = $('blockedList'); list.innerHTML='';
   $('noBlockedTxt').hidden = blockedIds.length>0;
@@ -959,13 +1220,28 @@ function renderFriends(){
   const list = $('friendsList'); list.innerHTML='';
   $('friendsEmpty').hidden = friends.length>0;
   friends.forEach((f,i)=>{
+    const st = friendStatusMap[f.id] || null;
     const row=document.createElement('div'); row.className='hist-item';
     const flag=document.createElement('span'); flag.className='hf'; flag.textContent=flagEmoji(f.showCountry===false?'XX':f.country);
     const name=document.createElement('span'); name.className='hn'; name.textContent = f.showCountry===false ? t('stranger') : countryName(f.country);
-    const when=document.createElement('span'); when.className='ht'; when.textContent=new Date(f.ts).toLocaleDateString(lang==='ar'?'ar':'en',{day:'numeric',month:'short'});
+    const when=document.createElement('span'); when.className='ht';
+    when.textContent = st ? (st.inChat ? t('friendInChat') : st.searching ? t('friendSearching') : st.online ? t('friendOnline') : t('friendOfflineShort'))
+      : new Date(f.ts).toLocaleDateString(lang==='ar'?'ar':'en',{day:'numeric',month:'short'});
+    const chatBtn=document.createElement('button'); chatBtn.type='button'; chatBtn.className='btn'; chatBtn.textContent='💬';
+    chatBtn.setAttribute('aria-label', t('chatNow')+' — '+(f.showCountry===false?t('stranger'):countryName(f.country)));
+    chatBtn.title = t('chatNow');
+    if (!st || !st.online || st.inChat || st.searching) chatBtn.disabled = true;
+    chatBtn.onclick=()=>{
+      if(!socket) return;
+      if(inChatNow()){ toast(t('friendBusySelf'),'err'); return; }
+      waitingForFriend = true;
+      socket.emit('requestFriendChat', { visitorId: f.id, fromVisitorId: visitorId });
+      showView('chat'); resetChatForSearch(); mode='searching'; applyModeUI();
+      toast(t('friendInvited'));
+    };
     const del=document.createElement('button'); del.className='icon-btn2'; del.innerHTML='✕'; del.setAttribute('aria-label', t('close'));
     del.onclick=()=>{ friends.splice(i,1); store.set('sc_friends',friends); renderFriends(); };
-    row.append(flag,name,when,del); list.appendChild(row);
+    row.append(flag,name,when,chatBtn,del); list.appendChild(row);
   });
 }
 function renderHistory(){
@@ -998,6 +1274,25 @@ function renderPassport(){
     d.querySelector('.sc').textContent='×'+passport[code].n;
     grid.appendChild(d);
   });
+  const goalsBox = $('passportGoals');
+  if (goalsBox) {
+    const distinct = codes.length;
+    const totalChats = codes.reduce((sum,c)=>sum+(passport[c].n||0),0);
+    const defs = [
+      ['goal1',1,distinct],['goal5',5,distinct],['goal10',10,distinct],['goal25',25,distinct],
+      ['goalChats10',10,totalChats],['goalChats50',50,totalChats]
+    ];
+    goalsBox.innerHTML='';
+    defs.forEach(([key,target,cur])=>{
+      const row=document.createElement('div'); row.className='goal-row';
+      const pct = Math.min(100, Math.round(cur/target*100));
+      row.innerHTML='<div class="gr-top"><span class="gn2"></span><span class="gv"></span></div><div class="goal-track"><div class="goal-fill"></div></div>';
+      row.querySelector('.gn2').textContent = t(key) + (cur>=target ? ' ✓' : '');
+      row.querySelector('.gv').textContent = Math.min(cur,target)+' / '+target;
+      row.querySelector('.goal-fill').style.width = pct+'%';
+      goalsBox.appendChild(row);
+    });
+  }
   const btn = $('passportRailBtn');
   if (btn) btn.setAttribute('aria-label', 'Your passport: '+t('passportCount')(codes.length));
 }
@@ -1043,11 +1338,19 @@ let skipSure = false, skipSureTimer = null;
 let blockSure = false, blockSureTimer = null;
 let reportSureReason = null;
 let pendingGame = null, rpsMyChoice = null;
+let roomId = null, curPartnerVisitorId = '';
+let partnerGone = false, graceExpireAt = 0, graceTicker = null;
+let friendStatusMap = {}, pendingFriendRequest = null, waitingForFriend = false;
 let savedCurrentChat = false;
 
 const lockSvg = '<svg class="ic sm" style="width:13px;height:13px;display:inline-block;vertical-align:-2px;margin-inline-end:4px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
 function inChatNow(){ return mode==='chatting'; }
 function searchingNow(){ return mode==='searching'; }
+function persistRoom(id){
+  if(!id) return;
+  store.set('sc_room', { roomId:id, partnerVisitorId:curPartnerVisitorId, transcript:transcript.slice(-100), ts:Date.now() });
+}
+function clearPersistRoom(){ try{ store.del('sc_room'); }catch(e){} }
 
 function scrollMsgs(){ const m=$('messages'); requestAnimationFrame(()=>{ m.scrollTop=m.scrollHeight; }); }
 function fmtTime(ts){ try{ return new Date(ts).toLocaleTimeString(lang==='ar'?'ar':'en',{hour:'2-digit',minute:'2-digit'}); }catch(e){ return ''; } }
@@ -1063,6 +1366,7 @@ function addBubble(fromMe, text, ts){
   b.textContent=text;
   row.appendChild(b); $('msgList').appendChild(row); scrollMsgs();
   updateOpenersVisibility();
+  if(roomId) persistRoom(roomId);
 }
 function sysMsg(text, kind){
   const d=document.createElement('div'); d.className='sysmsg'+(kind==='error'?' err':kind==='ok'?' ok':''); d.textContent=text;
@@ -1114,7 +1418,19 @@ function ensureSocket(){
   if (socket) return socket;
   socket = io({ transports:['websocket','polling'] });
   let wasConnected=false;
-  socket.on('connect', ()=>{ if(wasConnected && (inChatNow()||searchingNow())){ sysMsg(t('reconnecting'),'err'); } wasConnected=true; });
+  socket.on('connect', ()=>{
+    if(wasConnected && inChatNow()){ sysMsg(t('reconnecting'),'err'); }
+    wasConnected=true;
+    socket.emit('identify', queuePayload());
+    const saved = store.get('sc_room', null);
+    if(saved && saved.roomId && Date.now()-saved.ts < 28000){
+      if(inChatNow() && saved.roomId===roomId){
+        socket.emit('resumeChat', { ...queuePayload(), roomId: saved.roomId });
+      } else if(!inChatNow() && mode!=='chatting'){
+        socket.emit('resumeChat', { ...queuePayload(), roomId: saved.roomId });
+      }
+    }
+  });
   socket.on('disconnect', ()=>{ if(inChatNow()||searchingNow()){ updatePartnerPresence('reconnecting'); } });
   socket.on('stats', s=>{ setOnline(s.online); });
   socket.on('matched', onMatched);
@@ -1158,6 +1474,7 @@ function ensureSocket(){
     myWrote=!!m.you; partnerWrote=!!m.partner;
     if (myWrote && partnerWrote && keepState==='early'){ keepState='ready'; }
     updateKeepCard(); updateFlagButton();
+    if(roomId) persistRoom(roomId);
   });
   socket.on('keepTouchRequested', ()=>{ if(keepState==='ready'||keepState==='early'){ keepState='theirs'; updateKeepCard(); toast(t('keepTitle')); } });
   socket.on('keepTouchDeclined', ()=>{ if(keepState==='mine'){ keepState='ready'; updateKeepCard(); toast(t('keepDeclined'),'err'); } });
@@ -1168,29 +1485,134 @@ function ensureSocket(){
   });
   socket.on('gameInvite', m=>{
     pendingGame=m.game;
-    const names={ttt:t('ttt'),rps:t('rps'),guess:t('guessGame')};
-    $('gameInviteText').textContent=t('gameInviteText')(names[m.game]||m.game);
+    $('gameInviteText').textContent=t('gameInviteText')(gameName(m.game));
     $('gamePanel').hidden=false; $('gameInviteBox').hidden=false; $('gameLobby').hidden=true; $('gamePlay').hidden=true;
     $('gamesDot').hidden=false;
   });
   socket.on('gameDeclined', ()=>{ toast(t('gameDeclined'),'err'); $('gamePanel').hidden=true; resetGameUI(); });
   socket.on('gameState', onGameState);
   socket.on('gameClosed', ()=>{ $('gamePanel').hidden=true; resetGameUI(); });
+  socket.on('partnerPresence', p=>{
+    if(p.state==='reconnecting'){
+      const wasGone = partnerGone;
+      partnerGone = true; graceExpireAt = Date.now()+30000;
+      updatePartnerPresence('reconnecting');
+      if(!wasGone && inChatNow()) sysMsg(t('partnerReconnecting'),'err');
+      if(!graceTicker){ graceTicker=setInterval(()=>{
+        if(!partnerGone){ clearInterval(graceTicker); graceTicker=null; return; }
+        const left=Math.max(0,Math.ceil((graceExpireAt-Date.now())/1000));
+        $('partnerSub').innerHTML = esc(t('reconnectingLeft')(left));
+        if(left<=0){ clearInterval(graceTicker); graceTicker=null; }
+      },1000); }
+    } else if(p.state==='online'){
+      const wasGone = partnerGone;
+      partnerGone=false; graceExpireAt=0;
+      if(wasGone && inChatNow()) sysMsg(t('partnerBackSys'),'ok');
+      updatePartnerPresence('online');
+      if(inChatNow()||mode==='ended') updatePartnerHeaders();
+    }
+  });
+  socket.on('resumed', m=>{
+    const freshLoad = !inChatNow();
+    roomId = m.roomId;
+    const rt = store.get('sc_room', null);
+    curPartnerVisitorId = (m.partner && m.partner.partnerVisitorId) || (rt && rt.partnerVisitorId) || curPartnerVisitorId;
+    partnerCountry = (m.partner && m.partner.country) || 'XX';
+    partnerShowCountry = !!(m.partner && m.partner.country && m.partner.country!=='XX');
+    partnerAnonymousId = (m.partner && m.partner.anonymousId) || '';
+    waitingForFriend = false;
+    if(freshLoad){
+      showView('chat');
+      mode='chatting'; reportAvailable=true; reportedDone=false; savedCurrentChat=false;
+      blockSure=false; clearTimeout(blockSureTimer);
+      $('msgList').innerHTML=''; transcript=[];
+      hideTyping();
+      myWrote=false; partnerWrote=false; keepState='early';
+      showSysBlock();
+      const savedT = (rt && rt.roomId===m.roomId && Array.isArray(rt.transcript)) ? rt.transcript : [];
+      savedT.forEach(mm=>{ transcript.push(mm); addBubble(mm.from==='me', mm.text, mm.ts); });
+      sysMsg(t('youBackSys'),'ok');
+      applyModeUI(); pickOpeners();
+    } else {
+      sysMsg(t('youBackSys'),'ok');
+      updatePartnerPresence('online');
+      if(inChatNow()) updatePartnerHeaders();
+    }
+    partnerGone=false; graceExpireAt=0;
+    persistRoom(roomId);
+  });
+  socket.on('resumeFailed', ()=>{
+    clearPersistRoom();
+    if(inChatNow()){
+      saveCurrentChatToHistory();
+      mode='ended'; roomId=null; curPartnerVisitorId='';
+      hideTyping(); resetGameUI(); $('gamePanel').hidden=true; $('gamesDot').hidden=true;
+      sysMsg(t('resumeRoomLost'),'err');
+      applyModeUI();
+    }
+  });
+  socket.on('friendStatusResult', list=>{
+    friendStatusMap = {};
+    (list||[]).forEach(x=>{ friendStatusMap[x.id]=x; });
+    renderFriends();
+  });
+  socket.on('friendChatRequest', m=>{
+    pendingFriendRequest = m.fromVisitorId;
+    $('friendInviteFlag').textContent = flagEmoji(m.fromCountry||'XX');
+    const who = (m.fromCountry && m.fromCountry!=='XX') ? countryName(m.fromCountry) : t('stranger');
+    $('friendInviteText').textContent = t('friendWantsChat')(who);
+    $('friendInviteBanner').hidden = false;
+  });
+  socket.on('friendChatResult', m=>{
+    if(m && m.ok===false){
+      const map={offline:t('friendOffline'),busy:t('friendBusy'),busy_self:t('friendBusySelf')};
+      toast(map[m.reason]||t('friendOffline'),'err');
+      if(waitingForFriend && searchingNow() && !roomId){ waitingForFriend=false; mode='idle'; showView('home'); }
+    }
+  });
+  socket.on('friendChatRequested', ()=>{ /* waiting: matched/declined will follow */ });
+  socket.on('friendChatDeclined', ()=>{
+    toast(t('friendDeclined'),'err');
+    if(waitingForFriend && searchingNow() && !roomId){ waitingForFriend=false; mode='idle'; showView('home'); }
+  });
   return socket;
 }
 function hideTyping(){ $('typingRow').hidden=true; $('typingSr').textContent=''; }
+$('friendAcceptBtn').addEventListener('click', ()=>{
+  $('friendInviteBanner').hidden = true;
+  if(!pendingFriendRequest || !socket) return;
+  const fromId = pendingFriendRequest; pendingFriendRequest = null;
+  if(inChatNow()){ socket.emit('friendChatDecline', { fromVisitorId: fromId }); return; }
+  socket.emit('friendChatAccept', { fromVisitorId: fromId, visitorId });
+  waitingForFriend = true;
+  showView('chat'); resetChatForSearch(); mode='searching'; applyModeUI();
+});
+$('friendDeclineBtn').addEventListener('click', ()=>{
+  $('friendInviteBanner').hidden = true;
+  if(pendingFriendRequest && socket) socket.emit('friendChatDecline', { fromVisitorId: pendingFriendRequest });
+  pendingFriendRequest = null;
+});
 let lastReportReason = '';
 
 function queueRefreshIfSearching(){
   if (socket && searchingNow()){ socket.emit('joinQueue', queuePayload()); }
 }
 function queuePayload(){
+  let tz = '';
+  try{ tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; }catch(e){}
   return {
     visitorId, sessionId, countryCode: myCountry,
     interests,
     preferSameCountry: store.get('sc_pref_same', false),
+    regionPref: store.get('sc_pref_region', 'anywhere'),
     showCountry: store.get('sc_pref_show', true),
-    blockedIds
+    blockedIds,
+    timezone: tz,
+    language: (navigator && navigator.language) || '',
+    platform: (navigator && navigator.platform) || '',
+    screen: (window.screen && screen.width) ? (screen.width + 'x' + screen.height) : '',
+    touch: ('ontouchstart' in window),
+    connectionType: (navigator && navigator.connection && navigator.connection.effectiveType) || ''
   };
 }
 function joinQueue(){
@@ -1217,6 +1639,7 @@ function resetChatForSearch(){
   reportAvailable=false; reportSureReason=null; blockSure=false;
   clearTimeout(blockSureTimer); clearSkipSure();
   hideTyping(); resetGameUI(); $('gamePanel').hidden=true; $('gamesDot').hidden=true;
+  clearPersistRoom(); roomId=null; curPartnerVisitorId=''; waitingForFriend=false;
   $('reportMenu').hidden=true;
   $('openers').hidden=true; openerPicks=[];
   $('partnerAvatar').childNodes[0].textContent='🔍';
@@ -1314,6 +1737,8 @@ function onMatched(m){
   $('msgList').innerHTML=''; transcript=[];
   hideTyping(); resetGameUI(); $('gamePanel').hidden=true; $('gamesDot').hidden=true;
   const p=m.partner||{};
+  roomId=m.roomId||null; curPartnerVisitorId=p.partnerVisitorId||'';
+  waitingForFriend=false; partnerGone=false; graceExpireAt=0;
   partnerCountry=p.country||'XX'; partnerShowCountry=!!(p.country && p.country!=='XX'); partnerAnonymousId=p.anonymousId||'';
   myWrote=false; partnerWrote=false; keepState='early';
   blockSure=false; clearTimeout(blockSureTimer);
@@ -1322,11 +1747,13 @@ function onMatched(m){
   clearInterval(tipTimer); clearSkipSure();
   applyModeUI();
   pickOpeners();
+  if(roomId) persistRoom(roomId);
   $('msgInput').focus();
 }
 let tipTimer=null;
 function onPartnerLeft(m){
   const wasChatting=inChatNow();
+  clearPersistRoom(); roomId=null; curPartnerVisitorId=''; partnerGone=false; graceExpireAt=0;
   saveCurrentChatToHistory();
   if(mode==='chatting') mode='ended';
   hideTyping();
@@ -1446,7 +1873,7 @@ STICKERS.forEach(em=>{
   b.onclick=()=>{ if(inChatNow()){ sendText(em); floatEmoji(em,true); } $('stickersPop').hidden=true; };
   $('stickersPop').appendChild(b);
 });
-$('stickerBtn').addEventListener('click', e=>{ e.stopPropagation(); $('stickersPop').hidden=!$('stickersPop').hidden; });
+$('stickerBtn').addEventListener('click', e=>{ e.stopPropagation(); $('gamesPop').hidden=true; $('stickersPop').hidden=!$('stickersPop').hidden; });
 function floatEmoji(emoji, mine){
   const d=document.createElement('div'); d.className='float-emoji'; d.textContent=emoji;
   if(mine) d.style.insetInlineEnd='12%'; else d.style.insetInlineStart='12%';
@@ -1501,6 +1928,8 @@ $('flagBtn').addEventListener('click', e=>{
 document.addEventListener('click', e=>{
   if(!$('reportMenu').hidden && !e.target.closest('.menu-wrap')) closeReportMenu();
   if(!$('stickersPop').hidden && !e.target.closest('#stickersPop') && !e.target.closest('#stickerBtn')) $('stickersPop').hidden=true;
+  { const path = e.composedPath ? e.composedPath() : [];
+    if(!$('gamesPop').hidden && !path.includes($('gamesPop')) && !path.includes($('gamesBtn')) && !e.target.closest('#gamesPop')) $('gamesPop').hidden=true; }
 });
 function armBlockSure(){
   blockSure=true; updateProfileBlock(); if(!$('reportMenu').hidden) renderReportMenu();
@@ -1594,97 +2023,669 @@ function syncMoreBtn(){
 window.addEventListener('resize', syncMoreBtn);
 
 /* ---------------- games ---------------- */
-$('gamesBtn').addEventListener('click', ()=>{
-  if(!inChatNow()) return;
-  $('gamePanel').hidden=!$('gamePanel').hidden;
-  $('gamesDot').hidden=true;
-  if(!$('gamePanel').hidden) resetGameUI();
-});
-document.querySelectorAll('[data-game-invite]').forEach(btn=>{
-  btn.addEventListener('click', ()=>{
-    if(!socket||!inChatNow()) return;
-    socket.emit('gameInvite',{game:btn.dataset.gameInvite});
-    $('gameStatus').textContent = lang==='ar'?'بعتنا العزومة… مستني الرد':'Invite sent… waiting for a reply';
-    $('gameLobby').hidden=true; $('gameInviteBox').hidden=true; $('gamePlay').hidden=false;
-    pendingGame=btn.dataset.gameInvite;
+const GAMES_MENU = [
+  { groupKey:'getTalking', tiles:[
+    { type:'tot', icon:'🤔', name:{en:'This or that', ar:'ده ولا ده؟'} },
+    { type:'wyr', icon:'⚖️', name:{en:'Would you rather', ar:'تختار إيه؟'} },
+    { type:'ttl', icon:'🤥', name:{en:'Two truths and a lie', ar:'حقيقتين وكذبة'} },
+    { type:'q20', icon:'❓', name:{en:'20 questions', ar:'20 سؤال'} },
+    { type:'story', icon:'📖', name:{en:'Emoji story', ar:'قصة إيموجي'} },
+  ]},
+  { groupKey:'quickGames', tiles:[
+    { type:'pairs', icon:'🃏', name:{en:'Find the pairs', ar:'دوّر على الأزواج'}, badge:'2', isNew:true, variants:[
+      { type:'pairs', name:{en:'Find the pairs', ar:'دوّر على الأزواج'}, blurb:{en:'Turn over two: the same ones are yours', ar:'اقلِب ورقتين: اللي زي بعض بتوعك'}, mode:'4 × 4' },
+      { type:'pairs6', name:{en:'Find the pairs 6 × 4', ar:'دوّر على الأزواج 6 × 4'}, blurb:{en:'Twenty-four cards: harder', ar:'24 ورقة: أصعب'}, mode:'6 × 4' },
+    ]},
+    { type:'dash50', icon:'🔢', name:{en:'Number hunt', ar:'صيد الأرقام'}, badge:'4', isNew:true, variants:[
+      { type:'dash50', name:{en:'Number hunt', ar:'صيد الأرقام'}, blurb:{en:'One after the other: the best time wins', ar:'بالترتيب: الأسرع يكسب'}, mode:{en:'Fastest, 1 – 50', ar:'الأسرع، 1 – 50'} },
+      { type:'dash100', name:{en:'Number hunt 1 – 100', ar:'صيد الأرقام 1 – 100'}, blurb:{en:'The same with a hundred numbers', ar:'نفس الفكرة بمية رقم'}, mode:{en:'Fastest, 1 – 100', ar:'الأسرع، 1 – 100'} },
+      { type:'five50', name:{en:'Number hunt, five each', ar:'صيد الأرقام، خمسة لكل واحد'}, blurb:{en:'Five numbers each, 3 seconds for a number', ar:'خمس أرقام لكل واحد، 3 ثواني للرقم'}, mode:{en:'Five each, 1 – 50', ar:'خمسة لكل واحد، 1 – 50'} },
+      { type:'five100', name:{en:'Number hunt 1 – 100, five each', ar:'صيد الأرقام 1 – 100، خمسة لكل واحد'}, blurb:{en:'The same with a hundred numbers', ar:'نفس الفكرة بمية رقم'}, mode:{en:'Five each, 1 – 100', ar:'خمسة لكل واحد، 1 – 100'} },
+    ]},
+    { type:'ttt', icon:'⭕', name:{en:'Tic-tac-toe', ar:'إكس أو'} },
+    { type:'fourinarow', icon:'🔴', name:{en:'Four in a row', ar:'أربعة في صف'} },
+    { type:'rps', icon:'✊', name:{en:'Rock paper scissors', ar:'حجر ورقة مقص'} },
+    { type:'dots', icon:'🔲', name:{en:'Dots and boxes', ar:'نقاط ومربعات'} },
+    { type:'sea', icon:'🚢', name:{en:'Sea battle', ar:'معركة بحرية'} },
+  ]},
+  { groupKey:'beatScore', tiles:[
+    { type:'pulse', icon:'🎵', name:{en:'Pulse', ar:'النبض'} },
+    { type:'pour', icon:'🥛', name:{en:'Pour', ar:'صبّ'}, badge:'2', variants:[
+      { type:'pour', name:{en:'Pour', ar:'صبّ'}, blurb:{en:'Stop right at the line', ar:'وقّف عند الخط بالظبط'}, mode:{en:'Hit the line', ar:'اضرب الخط'} },
+      { type:'spill', name:{en:"Don't spill", ar:'ما تكبش'}, blurb:{en:'Pour in turns: whoever spills loses', ar:'صبّوا بالتناوب: اللي يكب يخسر'}, mode:{en:"Don't spill", ar:'ما تكبش'} },
+    ]},
+    { type:'quickdraw', icon:'⚡', name:{en:'Quick draw', ar:'أسرع دوسة'} },
+    { type:'stop5', icon:'⏱️', name:{en:'Stop the clock', ar:'وقّف الساعة'}, badge:'2', variants:[
+      { type:'stop5', name:{en:'Stop the clock', ar:'وقّف الساعة'}, blurb:{en:'The clock hides: feel the time', ar:'الساعة مستخبية: حس بالوقت'}, mode:{en:'Hidden clock', ar:'ساعة مستخبية'} },
+      { type:'stopseen', name:{en:'Stop on time', ar:'وقّف في المعاد'}, blurb:{en:'Watch the clock, stop right on it', ar:'بص على الساعة ووقّف عليها'}, mode:{en:'Clock in view', ar:'الساعة قدامك'} },
+    ]},
+    { type:'halves', icon:'✂️', name:{en:'Halves', ar:'النصين'}, badge:'2', variants:[
+      { type:'halves', name:{en:'Halves', ar:'النصين'}, blurb:{en:'Cut the shape in half', ar:'اقطع الشكل بالنص'}, mode:{en:'Cut in half', ar:'اقطع بالنص'} },
+      { type:'cut', name:{en:'You cut, they choose', ar:'أنت تقطع وهو يختار'}, blurb:{en:'One cuts, the other picks a piece', ar:'واحد يقطع والتاني يختار'}, mode:{en:'You cut, they choose', ar:'انت تقطع وهو يختار'} },
+    ]},
+    { type:'dodge', icon:'🏃', name:{en:'Dodge line', ar:'تفادى الخط'} },
+    { type:'flash', icon:'💡', name:{en:'Flash pattern', ar:'نقشة الفلاش'}, badge:'3', variants:[
+      { type:'flash', name:{en:'Flash pattern', ar:'نقشة الفلاش'}, blurb:{en:'Repeat the lights', ar:'كرر الأنوار'}, mode:'3 × 3' },
+      { type:'flash4', name:{en:'Flash pattern 4 × 4', ar:'نقشة الفلاش 4 × 4'}, blurb:{en:'Sixteen lights: harder', ar:'16 نور: أصعب'}, mode:'4 × 4' },
+      { type:'flash5', name:{en:'Flash pattern 5 × 5', ar:'نقشة الفلاش 5 × 5'}, blurb:{en:'Twenty-five lights: the hardest', ar:'25 نور: الأصعب'}, mode:'5 × 5' },
+    ]},
+    { type:'bounce', icon:'⛳', name:{en:'Bounce shot', ar:'الكرة المرتدة'} },
+  ]},
+];
+const GAME_LABELS = {};
+GAMES_MENU.forEach(gr => gr.tiles.forEach(tile => {
+  GAME_LABELS[tile.type] = tile.name;
+  (tile.variants || []).forEach(v => { GAME_LABELS[v.type] = v.name; });
+}));
+GAME_LABELS.guess = { en:'Number Duel', ar:'تحدي الأرقام' };
+function gameName(type){ const n = GAME_LABELS[type]; return n ? (n[lang] || n.en) : type; }
+function gLoc(v){ return (v && typeof v === 'object') ? (v[lang] || v.en) : v; }
+
+let gamesPopLevel = 'menu', gamesPopTile = null;
+function renderGamesPop(){
+  const pop = $('gamesPop'); pop.innerHTML = '';
+  if (gamesPopLevel === 'modes' && gamesPopTile) {
+    const back = document.createElement('button'); back.type='button'; back.className='gp-back';
+    back.textContent = '‹ ' + t('back');
+    back.onclick = ev => { ev.stopPropagation(); gamesPopLevel = 'menu'; renderGamesPop(); };
+    pop.appendChild(back);
+    const h = document.createElement('h3'); h.textContent = gLoc(gamesPopTile.name); pop.appendChild(h);
+    gamesPopTile.variants.forEach(v => {
+      const b = document.createElement('button'); b.type='button'; b.className='gp-mode';
+      b.innerHTML = '<span class="gi">' + gamesPopTile.icon + '</span><span><span class="mn"></span><br><span class="mb"></span> <span class="mm"></span></span>';
+      b.querySelector('.mn').textContent = gLoc(v.name);
+      b.querySelector('.mb').textContent = gLoc(v.blurb);
+      b.querySelector('.mm').textContent = gLoc(v.mode);
+      b.onclick = ev => { ev.stopPropagation(); inviteGame(v.type); };
+      pop.appendChild(b);
+    });
+    return;
+  }
+  const h = document.createElement('h3'); h.textContent = t('invitePlay'); pop.appendChild(h);
+  let ci = 0;
+  GAMES_MENU.forEach(gr => {
+    const gh = document.createElement('div'); gh.className = 'gp-group'; gh.textContent = t(gr.groupKey); pop.appendChild(gh);
+    const grid = document.createElement('div'); grid.className = 'gp-grid';
+    gr.tiles.forEach(tile => {
+      const b = document.createElement('button'); b.type='button'; b.className = 'gp-tile gp-c' + (ci++ % 8);
+      b.innerHTML = '<span class="gi">' + tile.icon + '</span><span class="gn"></span>' +
+        (tile.badge ? '<span class="gp-badge">' + tile.badge + '</span>' : '') +
+        (tile.isNew ? '<span class="gp-new">New</span>' : '');
+      b.querySelector('.gn').textContent = gLoc(tile.name);
+      b.setAttribute('aria-label', gLoc(tile.name));
+      b.onclick = ev => {
+        ev.stopPropagation();
+        if (tile.variants) { gamesPopTile = tile; gamesPopLevel = 'modes'; renderGamesPop(); }
+        else inviteGame(tile.type);
+      };
+      grid.appendChild(b);
+    });
+    pop.appendChild(grid);
   });
+}
+function inviteGame(type){
+  if (!socket || !inChatNow()) return;
+  $('gamesPop').hidden = true;
+  socket.emit('gameInvite', { game:type });
+  rpsMyChoice = null; pendingGame = type;
+  $('gamePanel').hidden = false;
+  $('gameLobby').hidden = true; $('gameInviteBox').hidden = true; $('gamePlay').hidden = false;
+  $('gameBoardArea').innerHTML = '';
+  $('gameStatus').textContent = t('sentInviteWaiting');
+  $('gameRematchBtn').hidden = true;
+  pendingGame = type;
+}
+$('gamesBtn').addEventListener('click', e=>{
+  e.stopPropagation();
+  if (!inChatNow()) return;
+  $('stickersPop').hidden = true;
+  const pop = $('gamesPop');
+  const opening = pop.hidden;
+  pop.hidden = !opening;
+  if (opening){ gamesPopLevel = 'menu'; renderGamesPop(); }
 });
 $('gameAcceptBtn').addEventListener('click', ()=>{ if(socket&&pendingGame) socket.emit('gameInviteResponse',{game:pendingGame,accept:true}); });
 $('gameDeclineBtn').addEventListener('click', ()=>{ if(socket&&pendingGame) socket.emit('gameInviteResponse',{game:pendingGame,accept:false}); $('gamePanel').hidden=true; resetGameUI(); });
 $('gameCloseBtn').addEventListener('click', ()=>{ if(socket) socket.emit('gameClose'); $('gamePanel').hidden=true; resetGameUI(); });
 $('gameRematchBtn').addEventListener('click', ()=>{ if(socket) socket.emit('gameRematch'); });
+
+let gameTicker = null, gameSyncOffset = 0, lastGameState = null;
+let dodgeLane = 1, dodgeSent = new Set();
+function serverNow(){ return Date.now() + gameSyncOffset; }
+function startTicker(fn){ clearInterval(gameTicker); fn(); gameTicker = setInterval(fn, 50); }
+function gmove(data){ if (socket) socket.emit('gameMove', data); }
 function resetGameUI(){
-  $('gameLobby').hidden=false; $('gameInviteBox').hidden=true; $('gamePlay').hidden=true;
-  $('gameBoardArea').innerHTML=''; $('gameStatus').textContent=''; $('gameRematchBtn').hidden=true;
-  pendingGame=null; rpsMyChoice=null;
+  clearInterval(gameTicker); gameTicker = null;
+  $('gameLobby').hidden = true; $('gameInviteBox').hidden = true; $('gamePlay').hidden = true;
+  $('gameBoardArea').innerHTML = ''; $('gameStatus').textContent = ''; $('gameRematchBtn').hidden = true;
+  pendingGame = null; rpsMyChoice = null; dodgeLane = 1; dodgeSent = new Set(); lastGameState = null;
 }
+function finishText(g){
+  if (!g.winner) return '';
+  if (g.winner === 'draw') return t('draw');
+  if (g.winner === 'done') return t('storyDone');
+  return g.winner === g.youAre ? t('youWin') : t('theyWin');
+}
+function setStatus(txt){ $('gameStatus').textContent = txt; }
+function boardHTML(html){ $('gameBoardArea').innerHTML = html; }
+
 function onGameState(g){
-  $('gamePanel').hidden=false; $('gameLobby').hidden=true; $('gameInviteBox').hidden=true; $('gamePlay').hidden=false;
-  $('gamesDot').hidden=true;
-  const mine=g.youAre, isMyTurn=(g.turn===mine);
-  $('gameRematchBtn').hidden=!(g.winner||g.result);
-  if(g.type==='ttt'){
-    let status='';
-    if(g.winner==='draw') status=t('draw');
-    else if(g.winner) status=g.winner===mine?t('youWin'):t('theyWin');
-    else status=(isMyTurn?t('yourTurn'):t('theirTurn'))+' · '+(mine==='a'?t('youX'):t('youO'));
-    $('gameStatus').textContent=status;
-    const board=document.createElement('div'); board.className='ttt';
-    g.board.forEach((cell,i)=>{
-      const b=document.createElement('button'); b.type='button';
-      b.innerHTML = cell==='a'?'✕':cell==='b'?'<span class="o">○</span>':'';
-      b.disabled=!!cell||!!g.winner||!isMyTurn;
-      b.onclick=()=>{ if(socket) socket.emit('gameMove',{index:i}); };
-      board.appendChild(b);
-    });
-    $('gameBoardArea').innerHTML=''; $('gameBoardArea').appendChild(board);
-  } else if(g.type==='rps'){
-    const names={rock:'✊',paper:'✋',scissors:'✌️'};
-    if(g.result){
-      const mc=g.choices[mine], tc=g.choices[mine==='a'?'b':'a'];
-      $('gameStatus').textContent=(g.result==='draw'?t('draw'):(g.result===mine?t('youWin'):t('theyWin')))+` · ${names[mc]} vs ${names[tc]}`;
-      $('gameBoardArea').innerHTML=''; rpsMyChoice=null;
-    } else {
-      $('gameStatus').textContent=rpsMyChoice?t('waitingThem'):t('pickRps');
-      const row=document.createElement('div'); row.className='rps-row';
-      ['rock','paper','scissors'].forEach(ch=>{
-        const b=document.createElement('button'); b.type='button'; b.textContent=names[ch]; b.disabled=!!rpsMyChoice;
-        b.onclick=()=>{ rpsMyChoice=ch; if(socket) socket.emit('gameMove',{choice:ch}); };
-        row.appendChild(b);
+  lastGameState = g;
+  if (g.serverNow) gameSyncOffset = g.serverNow - Date.now();
+  $('gamePanel').hidden = false; $('gameLobby').hidden = true; $('gameInviteBox').hidden = true; $('gamePlay').hidden = false;
+  $('gamesDot').hidden = true; $('gamesPop').hidden = true;
+  $('gameRematchBtn').hidden = !(g.winner || g.result);
+  clearInterval(gameTicker);
+  const mine = g.youAre, o = mine === 'a' ? 'b' : 'a';
+  const myTurn = g.turn === mine;
+  try { renderGame(g, mine, o, myTurn); } catch(err){ /* keep panel state text */ setStatus(''); }
+}
+
+function renderGame(g, mine, o, myTurn){
+  const fin = finishText(g);
+  switch (g.type) {
+    case 'tot': case 'wyr': {
+      const prompt = g.type === 'tot' ? TOT_PROMPTS_CLIENT[g.promptIdx] : WYR_PROMPTS_CLIENT[g.promptIdx];
+      const [optA, optB] = prompt;
+      let h = `<div class="prompt-box"><div class="pq">${g.type === 'wyr' ? esc(t('wyrAsk')) + ' ' : ''}${esc(optA)}${g.type === 'wyr' ? ' <b>' + esc(t('orWord')) + '</b> ' : '<b> · </b>'}${esc(optB)}</div>
+        <div style="font-size:12.5px;color:var(--on-variant);margin-top:6px">${esc(t('roundOf')(g.round, g.totalRounds))} · ${esc(t('matches')(g.scores[mine]))}</div></div>`;
+      if (g.winner) { setStatus(fin); boardHTML(h); return; }
+      if (g.revealed) {
+        const mineC = g.choices[mine], theirC = g.choices[o];
+        h += `<div class="choice-row">
+          <button class="choice-btn ${mineC===0?'sel':''}" disabled>${esc(optA)}</button>
+          <button class="choice-btn ${mineC===1?'sel':''}" disabled>${esc(optB)}</button></div>
+          <div class="game-status">${g.matched ? esc(t('pickedSame')) : esc(t('pickedDiff'))} · ${esc(t('stranger'))}: ${esc(theirC===0?optA:optB)}</div>
+          <div style="text-align:center"><button class="gbtn accent" id="gNextBtn">${esc(t('nextRound'))}</button></div>`;
+        setStatus(''); boardHTML(h);
+        const nb = $('gNextBtn'); if (nb) nb.onclick = () => gmove({ next:true });
+        return;
+      }
+      const myChoice = g.choices[mine];
+      h += `<div class="choice-row">
+        <button class="choice-btn ${myChoice===0?'sel':''}" data-choice="0" ${myChoice!==undefined?'disabled':''}>${esc(optA)}</button>
+        <button class="choice-btn ${myChoice===1?'sel':''}" data-choice="1" ${myChoice!==undefined?'disabled':''}>${esc(optB)}</button></div>
+        <div class="game-status">${myChoice!==undefined ? esc(t('waitingThem')) : esc(t('pickOne'))}</div>`;
+      setStatus(''); boardHTML(h);
+      document.querySelectorAll('#gameBoardArea [data-choice]').forEach(b => b.onclick = () => gmove({ choice:Number(b.dataset.choice) }));
+      return;
+    }
+    case 'ttl': {
+      const iAmLiar = g.liar === mine;
+      if (g.phase === 'write' && iAmLiar) {
+        setStatus(t('writeStmts'));
+        boardHTML(`<div style="max-width:520px;margin:0 auto">
+          ${[0,1,2].map(i => `<label class="stmt-btn" style="display:flex;gap:10px;align-items:center"><input type="radio" name="lie" value="${i}" ${i===2?'checked':''} style="width:18px;height:18px;accent-color:var(--error)"><input class="text-input" id="stmt${i}" maxlength="120" placeholder="${esc(t('statementPh'))}"></label>`).join('')}
+          <div style="text-align:center;margin-top:6px"><button class="gbtn accent" id="ttlSend">${esc(t('sendStmts'))}</button></div></div>`);
+        $('ttlSend').onclick = () => {
+          const texts = [0,1,2].map(i => $('stmt'+i).value.trim());
+          const lie = Number(document.querySelector('input[name=lie]:checked')?.value || 0);
+          if (texts.some(x => !x)) { toast(t('statementPh'),'err'); return; }
+          gmove({ statements:texts, lieIndex:lie });
+        };
+        return;
+      }
+      if (g.phase === 'write') { setStatus(t('waitingThem')); boardHTML(''); return; }
+      if (g.phase === 'guess') {
+        setStatus(iAmLiar ? t('waitingThem') : t('guessLie'));
+        boardHTML(g.statements.map((s2,i) => `<button class="stmt-btn" data-gi="${i}" ${iAmLiar?'disabled':''}>${esc(s2.text)}</button>`).join(''));
+        if (!iAmLiar) document.querySelectorAll('[data-gi]').forEach(b => b.onclick = () => gmove({ guessIndex:Number(b.dataset.gi) }));
+        return;
+      }
+      // revealed
+      setStatus(iAmLiar ? (g.guess!==null && g.statements[g.guess]?.lie ? t('fooled') : t('youGotIt')) : (g.statements[g.guess]?.lie ? t('youGotIt') : t('fooled')));
+      boardHTML(g.statements.map(s2 => `<div class="stmt-btn ${s2.lie?'lie':''}" style="cursor:default">${esc(s2.text)} ${s2.lie?'🤥':''}</div>`).join('') +
+        `<div class="game-status">${esc(t('lieWas'))}</div>`);
+      return;
+    }
+    case 'q20': {
+      const iAmThinker = g.thinker === mine;
+      const answered = g.questions.filter(q => q.answer).length;
+      let h = '';
+      if (g.phase === 'setup') {
+        if (iAmThinker) {
+          setStatus(t('yourSecret'));
+          boardHTML(`<div style="max-width:420px;margin:0 auto;display:flex;gap:8px"><input class="text-input" id="qWord" maxlength="40" placeholder="${esc(t('secretPh'))}"><button class="gbtn accent" id="qSet">${esc(t('sendIt'))}</button></div>`);
+          $('qSet').onclick = () => { const w=$('qWord').value.trim(); if (w) gmove({ word:w }); };
+        } else { setStatus(t('waitingThem')); boardHTML(''); }
+        return;
+      }
+      h = `<div class="qa-list">${g.questions.map((q,i) => `<div class="qa"><b>Q${i+1}.</b> ${esc(q.text)} ${q.answer ? '— <b>' + esc(t(q.answer==='yes'?'yes':q.answer==='no'?'no':'closeAns')) + '</b>' : '…'}</div>`).join('') || '<div class="qa">'+esc(t('waitingForQuestion'))+'</div>'}</div>
+        <div class="game-status">${esc(t('questionsN')(answered))}</div>`;
+      if (g.phase === 'done') {
+        setStatus(fin + (g.secret ? ' · ' + t('wordWas')(g.secret) : ''));
+        boardHTML(h); return;
+      }
+      if (!iAmThinker) {
+        if (g.pending === null) {
+          h += `<div style="max-width:520px;margin:8px auto 0;display:flex;gap:8px;flex-wrap:wrap;justify-content:center">
+            <input class="text-input" id="qAsk" style="flex:1;min-width:200px" maxlength="200" placeholder="${esc(t('askQ'))}">
+            <button class="gbtn accent" id="qAskBtn">${esc(t('askBtn'))}</button></div>
+            <div style="max-width:520px;margin:8px auto 0;display:flex;gap:8px;justify-content:center">
+            <input class="text-input" id="qGuess" style="flex:1;min-width:200px" maxlength="40" placeholder="${esc(t('guessIt'))}">
+            <button class="gbtn" id="qGuessBtn">${esc(t('guessIt'))}</button></div>`;
+          setStatus('');
+        } else setStatus(t('waitingForAnswer'));
+        boardHTML(h);
+        const askBtn = $('qAskBtn');
+        if (askBtn) askBtn.onclick = () => { const v=$('qAsk').value.trim(); if (v) gmove({ question:v }); };
+        const gb = $('qGuessBtn');
+        if (gb) gb.onclick = () => { const v=$('qGuess').value.trim(); if (v) gmove({ guess:v }); };
+        return;
+      }
+      // thinker
+      if (g.pending !== null) {
+        const q = g.questions[g.pending];
+        h += `<div class="prompt-box"><div class="pq">${esc(q.text)}</div>
+          <div class="choice-row">
+            <button class="choice-btn" data-ans="yes">${esc(t('yes'))}</button>
+            <button class="choice-btn" data-ans="no">${esc(t('no'))}</button>
+            <button class="choice-btn" data-ans="close">${esc(t('closeAns'))}</button>
+          </div></div>`;
+        setStatus('');
+      } else setStatus(t('waitingForQuestion'));
+      boardHTML(h);
+      document.querySelectorAll('[data-ans]').forEach(b => b.onclick = () => gmove({ answer:b.dataset.ans }));
+      return;
+    }
+    case 'story': {
+      setStatus(g.winner ? fin : (myTurn ? t('storyTurn') : t('waitingThem')));
+      let h = `<div class="story-seq">${g.seq.map(s2 => `<span>${esc(s2.emoji)}</span>`).join('') || '<span style="font-size:14px;color:var(--on-variant)">…</span>'}</div>`;
+      if (!g.winner && myTurn) {
+        h += `<div class="story-pick">${STORY_EMOJIS.map(e => `<button type="button" data-emoji="${e}">${e}</button>`).join('')}</div>`;
+      }
+      boardHTML(h);
+      document.querySelectorAll('[data-emoji]').forEach(b => b.onclick = () => gmove({ emoji:b.dataset.emoji }));
+      return;
+    }
+    case 'ttt': {
+      setStatus(g.winner ? fin : (myTurn ? t('yourTurn') : t('theirTurn')) + ' · ' + (mine==='a' ? t('youX') : t('youO')));
+      const board = document.createElement('div'); board.className = 'ttt';
+      g.board.forEach((cell,i) => {
+        const b = document.createElement('button'); b.type='button';
+        b.innerHTML = cell==='a' ? '✕' : cell==='b' ? '<span class="o">○</span>' : '';
+        b.disabled = !!cell || !!g.winner || !myTurn;
+        b.onclick = () => gmove({ index:i });
+        board.appendChild(b);
       });
-      $('gameBoardArea').innerHTML=''; $('gameBoardArea').appendChild(row);
+      boardHTML(''); $('gameBoardArea').appendChild(board);
+      return;
     }
-  } else if(g.type==='guess'){
-    let status=t('guessTitle');
-    if(g.winner) status=(g.winner===mine?t('youWin'):t('theyWin'))+' · '+t('secretWas')((g.guesses[g.guesses.length-1]||{}).value||'?');
-    else status+=' '+(isMyTurn?t('yourTurn'):t('theirTurn'));
-    $('gameStatus').textContent=status;
-    $('gameBoardArea').innerHTML='';
-    const wrap=document.createElement('div');
-    if(!g.winner && isMyTurn){
-      const form=document.createElement('form');
-      form.style.cssText='display:flex;gap:8px;justify-content:center;flex-wrap:wrap';
-      const inp=document.createElement('input'); inp.type='number'; inp.min='1'; inp.max='100'; inp.required=true;
-      inp.className='text-input'; inp.style.maxWidth='150px'; inp.placeholder=t('enterNumber');
-      const btn=document.createElement('button'); btn.className='gbtn accent'; btn.textContent='🔢 '+t('guessBtn');
-      form.append(inp,btn);
-      form.onsubmit=e=>{ e.preventDefault(); if(socket) socket.emit('gameMove',{value:Number(inp.value)}); };
-      wrap.appendChild(form);
-    } else if(!g.winner){
-      const d=document.createElement('div'); d.className='game-status'; d.textContent=t('waitingThem'); wrap.appendChild(d);
-    }
-    if(g.guesses && g.guesses.length){
-      const list=document.createElement('div'); list.className='guess-list';
-      g.guesses.forEach(gu=>{
-        const c=document.createElement('span'); c.className='guess-chip';
-        c.textContent=(gu.by===mine?t('you'):t('stranger'))+': '+gu.value+' '+(gu.hint==='correct'?t('hintCorrect'):gu.hint==='higher'?t('hintHigher'):t('hintLower'));
-        list.appendChild(c);
+    case 'fourinarow': {
+      setStatus(g.winner ? fin : (myTurn ? t('yourTurn') : t('theirTurn')));
+      let cols = '<div class="four-cols">' + Array.from({length:7},(_,c) => `<button data-col="${c}" ${(!myTurn||g.winner)?'disabled':''}>⬇</button>`).join('') + '</div>';
+      let cells = '<div class="four-board">';
+      g.board.forEach(cell => {
+        const disc = cell ? `<span style="font-size:30px">${cell===mine?'🔴':'🟡'}</span>` : '';
+        cells += `<span class="cell">${disc}</span>`;
       });
-      wrap.appendChild(list);
+      cells += '</div>';
+      boardHTML(cols + cells);
+      document.querySelectorAll('[data-col]').forEach(b => b.onclick = () => gmove({ col:Number(b.dataset.col) }));
+      return;
     }
-    $('gameBoardArea').appendChild(wrap);
+    case 'rps': {
+      const icons = { rock:'✊', paper:'✋', scissors:'✌️' };
+      if (g.result) {
+        const mc = g.choices[mine], tc = g.choices[o];
+        setStatus((g.result==='draw' ? t('draw') : (g.result===mine ? t('youWin') : t('theyWin'))) + ` · ${icons[mc]} vs ${icons[tc]}`);
+        boardHTML(''); rpsMyChoice = null; return;
+      }
+      setStatus(rpsMyChoice ? t('waitingThem') : t('pickRps'));
+      boardHTML(`<div class="rps-row">${['rock','paper','scissors'].map(ch => `<button data-rps="${ch}" ${rpsMyChoice?'disabled':''}>${icons[ch]}</button>`).join('')}</div>`);
+      document.querySelectorAll('[data-rps]').forEach(b => b.onclick = () => { rpsMyChoice = b.dataset.rps; gmove({ choice:b.dataset.rps }); });
+      return;
+    }
+    case 'pairs': case 'pairs6': {
+      const cols = g.type === 'pairs' ? 4 : 6;
+      setStatus(`${t('moves')}: ${g.myMoves} · ${t('stranger')}: ${g.partner.moves}`);
+      const matchedSet = new Set(g.myMatchedIdx || []);
+      let h = `<div class="pairs-grid" style="grid-template-columns:repeat(${cols},52px)">`;
+      g.myBoard.forEach((v,i) => {
+        const isM = matchedSet.has(i);
+        h += `<button data-pi="${i}" class="${isM?'matched':''}" ${v!==null||g.winner?'disabled':''}>${v!==null ? esc(v) : '?'}</button>`;
+      });
+      h += '</div>';
+      if (fin) h += `<div class="game-status">${esc(fin)}</div>`;
+      boardHTML(h);
+      document.querySelectorAll('[data-pi]').forEach(b => b.onclick = () => gmove({ index:Number(b.dataset.pi) }));
+      return;
+    }
+    case 'dash50': case 'dash100': {
+      const doneMe = g.myNext - 1, doneThem = g.partnerNext - 1;
+      setStatus(g.winner ? fin : `${t('findInOrder')(g.myNext)} · ${doneMe}/${g.n} — ${t('stranger')}: ${doneThem}/${g.n}`);
+      let h = '<div class="num-grid">';
+      g.myGrid.forEach((num,i) => { h += `<button data-ni="${i}" class="${num<=doneMe?'done':''}" ${num<=doneMe||g.winner?'disabled':''}>${num}</button>`; });
+      h += '</div>';
+      boardHTML(h);
+      document.querySelectorAll('[data-ni]').forEach(b => b.onclick = () => gmove({ index:Number(b.dataset.ni) }));
+      return;
+    }
+    case 'five50': case 'five100': {
+      if (g.winner) { setStatus(fin); }
+      else if (g.roundWinner) {
+        setStatus((g.roundWinner==='timeout' ? t('roundTimeout') : t('scored') + ': ' + (g.roundWinner===mine ? t('you') : t('stranger'))) + ` · ${t('targetWas')(g.revealedTarget)}`);
+      } else setStatus(t('targetNumber')(g.currentTarget));
+      let h = '<div class="num-grid">';
+      g.myGrid.forEach((num,i) => { h += `<button data-ni="${i}" ${g.roundWinner||g.winner?'disabled':''}>${num}</button>`; });
+      h += '</div>';
+      if (g.roundWinner && !g.winner) h += `<div style="text-align:center;margin-top:8px"><button class="gbtn accent" id="gNextBtn">${esc(t('nextRound'))}</button></div>`;
+      h += `<div class="game-status">${esc(t('you'))}: ${g.scores[mine]} · ${esc(t('stranger'))}: ${g.scores[o]} · ${esc(t('roundOf')(Math.min(g.roundIdx+1,5),5))}</div>`;
+      boardHTML(h);
+      document.querySelectorAll('[data-ni]').forEach(b => b.onclick = () => gmove({ index:Number(b.dataset.ni) }));
+      const nb = $('gNextBtn'); if (nb) nb.onclick = () => gmove({ next:true });
+      if (!g.roundWinner && !g.winner) {
+        const dl = g.roundDeadline - serverNow();
+        setTimeout(() => { if (lastGameState === g && !g.roundWinner) gmove({ claim:true }); }, Math.max(0, dl + 150));
+      }
+      return;
+    }
+    case 'dots': {
+      const S = 64, O = 22, W = O*2 + S*3;
+      const ownerFill = { a:'rgba(245,196,81,.45)', b:'rgba(166,58,112,.35)' };
+      let svg = `<svg viewBox="0 0 ${W} ${W}" style="width:min(300px,86vw);margin:8px auto;display:block" id="dotsSvg">`;
+      for (let by=0; by<3; by++) for (let bx=0; bx<3; bx++) {
+        const owner = g.boxes[by*3+bx];
+        if (owner) svg += `<rect x="${O+bx*S}" y="${O+by*S}" width="${S}" height="${S}" fill="${ownerFill[owner]}"/>`;
+      }
+      const edgeLine = (x1,y1,x2,y2,on,attrs) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${on?'#33251b':'transparent'}" stroke-width="${on?3:14}" ${attrs} style="${on?'':'cursor:pointer;pointer-events:stroke'}"/>`;
+      for (let y=0;y<4;y++) for (let x=0;x<3;x++) svg += edgeLine(O+x*S,O+y*S,O+(x+1)*S,O+y*S,g.h[x][y],`data-edge="h" data-x="${x}" data-y="${y}"`);
+      for (let x=0;x<4;x++) for (let y=0;y<3;y++) svg += edgeLine(O+x*S,O+y*S,O+x*S,O+(y+1)*S,g.v[x][y],`data-edge="v" data-x="${x}" data-y="${y}"`);
+      for (let y=0;y<4;y++) for (let x=0;x<4;x++) svg += `<circle cx="${O+x*S}" cy="${O+y*S}" r="4.5" fill="var(--on-surface)"/>`;
+      svg += '</svg>';
+      const ca = g.boxes.filter(b=>b==='a').length, cb = g.boxes.filter(b=>b==='b').length;
+      setStatus(g.winner ? fin : `${mine==='a'?ca:cb} — ${mine==='a'?cb:ca} · ` + (myTurn ? t('yourTurn') : t('theirTurn')));
+      boardHTML(svg);
+      const svgEl = $('dotsSvg');
+      if (svgEl && !g.winner) svgEl.addEventListener('click', e => {
+        const ln = e.target.closest('[data-edge]'); if (!ln || !myTurn) return;
+        gmove({ dir:ln.dataset.edge, x:Number(ln.dataset.x), y:Number(ln.dataset.y) });
+      });
+      return;
+    }
+    case 'sea': {
+      const cellBtn = (idx, boardOwner) => {
+        const shots = boardOwner === 'mine' ? g.theirShots : g.myShots;
+        const res = shots[idx];
+        const isShip = boardOwner === 'mine' && (g.myShips || []).includes(idx);
+        let cls = '', label = '';
+        if (res === true) { cls = 'hit'; label = '💥'; }
+        else if (res === false) { cls = 'miss'; label = '·'; }
+        else if (isShip) cls = 'ship';
+        const clickable = boardOwner !== 'mine' && res === undefined && myTurn && !g.winner;
+        return `<button data-cell="${idx}" class="${cls}" ${clickable?'':'disabled'}>${label}</button>`;
+      };
+      let h = '<div class="sea-boards"><div><div class="sea-cap">' + esc(t('theirBoard')) + '</div><div class="sea-board">';
+      for (let i=0;i<36;i++) h += cellBtn(i,'theirs');
+      h += '</div></div><div><div class="sea-cap">' + esc(t('yourBoard')) + '</div><div class="sea-board">';
+      for (let i=0;i<36;i++) h += cellBtn(i,'mine');
+      h += '</div></div></div>';
+      setStatus(g.winner ? fin : `${esc(myTurn?t('yourTurnShot'):t('theirTurnShot'))} · ${g.hitsOnOpponent}/7`);
+      boardHTML(h);
+      document.querySelectorAll('[data-cell]').forEach(b => b.onclick = () => gmove({ cell:Number(b.dataset.cell) }));
+      return;
+    }
+    case 'pulse': {
+      const myTaps = (g.taps[mine]||[]).length, theirTaps = (g.taps[o]||[]).length;
+      setStatus(g.winner ? fin : `${t('tapBeat')} · ${myTaps}/8 — ${t('stranger')}: ${theirTaps}/8`);
+      boardHTML(`<div class="tap-ring" id="pulseRing">🎵</div><div style="text-align:center"><button class="big-action" id="pulseBtn" ${g.winner?'disabled':''}>${esc(t('tapBeat'))}</button></div>`);
+      const ring = $('pulseRing');
+      startTicker(() => {
+        if (!document.body.contains(ring)) { clearInterval(gameTicker); return; }
+        const el = ((serverNow() - g.startTs) % g.beatMs) / g.beatMs;
+        const scale = 1 + Math.max(0, 1 - el * 3) * 0.25;
+        ring.style.transform = `scale(${scale})`;
+      });
+      const pb = $('pulseBtn'); if (pb) pb.onclick = () => gmove({ tap:true });
+      return;
+    }
+    case 'pour': {
+      const myStop = g.stops[mine];
+      setStatus(g.winner ? fin : (myStop ? t('waitingThem') : t('stopAtLine')));
+      boardHTML(`<div class="glass-wrap"><div class="glass-fill" id="pourFill" style="height:0%"></div><div class="glass-line" style="bottom:${g.target}%"></div></div>
+        <div class="game-status">${esc(t('targetLine'))}: ${g.target}% ${myStop ? '· ' + esc(t('yourPct')) + ': ' + myStop.pct + '%' : ''}</div>
+        <div style="text-align:center"><button class="big-action" id="pourBtn" ${myStop||g.winner?'disabled':''}>${esc(t('stopWord'))}</button></div>`);
+      const fillEl = $('pourFill');
+      startTicker(() => {
+        if (!fillEl || !document.body.contains(fillEl)) { clearInterval(gameTicker); return; }
+        const pct = myStop ? myStop.pct : Math.min(100, ((serverNow() - g.startTs) / 1000) * g.rate);
+        fillEl.style.height = pct + '%';
+      });
+      const pb = $('pourBtn'); if (pb) pb.onclick = () => gmove({ stop:true });
+      return;
+    }
+    case 'spill': {
+      setStatus(g.winner ? fin : (myTurn ? t('pourTurn') : t('waitingThem')));
+      boardHTML(`<div class="glass-wrap"><div class="glass-fill" style="height:${Math.min(100,g.fill)}%;background:${g.fill>75?'#e88':'#7fc4e8'}"></div></div>
+        <div class="game-status">${g.fill} / 100</div>
+        <div style="text-align:center"><button class="big-action" id="spillBtn" ${!myTurn||g.winner?'disabled':''}>🥛 ${esc(t('pourWord'))}</button></div>`);
+      const sb = $('spillBtn'); if (sb) sb.onclick = () => gmove({ pour:true });
+      return;
+    }
+    case 'quickdraw': {
+      const myTap = g.taps[mine];
+      setStatus(g.winner ? fin : (myTap !== undefined ? t('waitingThem') : t('waitGreen')));
+      boardHTML(`<div style="text-align:center"><button class="big-action" id="qdBtn" style="height:110px;font-size:22px;background:#e8e3da" ${g.winner?'disabled':''}>👆</button>
+        <div class="game-status" id="qdStatus"></div></div>`);
+      const btn = $('qdBtn'), st = $('qdStatus');
+      const paint = () => {
+        if (!document.body.contains(btn)) { clearInterval(gameTicker); return; }
+        const green = serverNow() >= g.goTs;
+        btn.style.background = green ? '#3fae6a' : '#e8e3da';
+        btn.style.color = green ? '#fff' : 'inherit';
+        if (st) st.textContent = g.winner ? fin : (myTap !== undefined ? t('yourTime')(myTap) : (green ? t('tapNow') : t('waitGreen')));
+      };
+      startTicker(paint);
+      if (btn) btn.onclick = () => gmove({ tap:true });
+      return;
+    }
+    case 'stop5': case 'stopseen': {
+      const myStop = g.stops[mine];
+      setStatus(g.winner ? fin : t('stopExact')(g.target));
+      boardHTML(`${g.type==='stopseen' ? '<div class="timer-big" id="clockEl">0.00</div>' : '<div style="font-size:44px;text-align:center;margin:8px 0">⏱️</div>'}
+        <div style="text-align:center"><button class="big-action" id="stopBtn" ${myStop||g.winner?'disabled':''}>${esc(t('stopWord'))}</button>
+        <div class="game-status">${myStop ? esc(t('youStopped')(myStop.elapsed)) : ''}</div></div>`);
+      if (g.type === 'stopseen') {
+        const cel = $('clockEl');
+        startTicker(() => {
+          if (!cel || !document.body.contains(cel)) { clearInterval(gameTicker); return; }
+          cel.textContent = Math.max(0,(serverNow() - g.startTs) / 1000).toFixed(2);
+        });
+      }
+      const sb = $('stopBtn'); if (sb) sb.onclick = () => gmove({ stop:true });
+      return;
+    }
+    case 'halves': {
+      const myCut = g.cuts[mine];
+      setStatus(g.winner ? fin : (myCut ? t('waitingThem') : t('cutHalf')));
+      boardHTML(`<div style="max-width:420px;margin:10px auto">
+        <div style="position:relative;height:120px;background:linear-gradient(135deg,#f6cde2,#f5c451);border-radius:12px;border:1px solid var(--outline)">
+          <div id="halfLine" style="position:absolute;top:0;bottom:0;width:3px;background:var(--error);left:${myCut?myCut.pct:50}%"></div>
+        </div>
+        <input type="range" id="halfRange" min="5" max="95" value="${myCut?myCut.pct:50}" ${myCut?'disabled':''} style="width:100%;margin-top:12px;accent-color:var(--primary-text)">
+        <div style="text-align:center;margin-top:6px"><button class="gbtn accent" id="halfBtn" ${myCut||g.winner?'disabled':''}>${esc(t('cutIt'))}</button>
+        <div class="game-status">${myCut ? esc(t('yourCut')(Math.round(myCut.diff))) : ''}</div></div></div>`);
+      const range = $('halfRange'), line = $('halfLine');
+      if (range) range.addEventListener('input', () => { if (line) line.style.left = range.value + '%'; });
+      const hb = $('halfBtn'); if (hb) hb.onclick = () => gmove({ pct:Number($('halfRange').value) });
+      return;
+    }
+    case 'cut': {
+      const iCutter = g.cutter === mine;
+      let h = `<div class="game-status">${esc(t('youCut'))}: ${g.scores[mine]}% · ${esc(t('stranger'))}: ${g.scores[o]}% · ${esc(t('roundOf')(g.round,2))}</div>`;
+      if (g.winner) { setStatus(fin); boardHTML(h); return; }
+      if (g.phase === 'cut') {
+        setStatus(iCutter ? t('cutIt') : t('waitingThem'));
+        if (iCutter) {
+          h += `<div style="max-width:420px;margin:10px auto">
+            <div style="display:flex;border-radius:12px;overflow:hidden;border:1px solid var(--outline);height:76px">
+              <div id="cutL" style="background:#f6cde2;width:50%"></div><div id="cutR" style="background:#f5c451;flex:1"></div></div>
+            <input type="range" id="cutRange" min="15" max="85" value="50" style="width:100%;margin-top:12px;accent-color:var(--primary-text)">
+            <div style="text-align:center;margin-top:6px"><button class="gbtn accent" id="cutBtn">${esc(t('cutIt'))}</button></div></div>`;
+        }
+        boardHTML(h);
+        const range = $('cutRange');
+        if (range) range.addEventListener('input', () => { $('cutL').style.width = range.value + '%'; });
+        const cb = $('cutBtn'); if (cb) cb.onclick = () => gmove({ pct:Number($('cutRange').value) });
+        return;
+      }
+      // choose phase
+      setStatus(iCutter ? t('waitingThem') : t('choosePiece'));
+      h += `<div style="max-width:420px;margin:10px auto">
+        <div style="display:flex;border-radius:12px;overflow:hidden;border:1px solid var(--outline);height:76px">
+          <div style="background:#f6cde2;width:${g.cutPct}%"></div><div style="background:#f5c451;flex:1"></div></div>
+        ${iCutter ? '' : `<div class="choice-row">
+          <button class="choice-btn" data-piece="left">${esc(t('leftPiece'))} (${Math.round(g.cutPct)}%)</button>
+          <button class="choice-btn" data-piece="right">${esc(t('rightPiece'))} (${Math.round(100-g.cutPct)}%)</button></div>`}
+        ${g.lastPiece!==null && g.lastPiece!==undefined ? `<div class="game-status">${esc(t('pieceWas')(g.lastPiece))}</div>` : ''}
+      </div>`;
+      boardHTML(h);
+      document.querySelectorAll('[data-piece]').forEach(b => b.onclick = () => gmove({ side:b.dataset.piece }));
+      return;
+    }
+    case 'dodge': {
+      const cls = document.createElement('div');
+      const hitsMine = Object.values(g.records[mine]||{}).filter(r=>r.hit).length;
+      const hitsThem = Object.values(g.records[o]||{}).filter(r=>r.hit).length;
+      setStatus(g.winner ? fin : `${t('hitsN')(hitsMine)} — ${t('stranger')}: ${hitsThem}`);
+      boardHTML(`<div class="lane-track" id="laneTrack">
+          <div class="lane-sep" style="left:33.3%"></div><div class="lane-sep" style="left:66.6%"></div>
+          <div class="lane-obstacle" id="laneObs"></div>
+          <div class="lane-player" id="lanePlayer">🏃</div></div>
+        <div class="lane-btns">
+          <button data-lane="0">⬅</button><button data-lane="1" class="on">●</button><button data-lane="2">➡</button>
+        </div>
+        <div class="game-status">${esc(t('dodgeHelp'))}</div>`);
+      const track = $('laneTrack'), obs = $('laneObs'), player = $('lanePlayer');
+      const laneBtns = document.querySelectorAll('[data-lane]');
+      const paintLane = () => {
+        if (player) player.style.left = `calc(${dodgeLane * 33.33}% + ${dodgeLane===1?6:10}px)`;
+        laneBtns.forEach(b => b.classList.toggle('on', Number(b.dataset.lane) === dodgeLane));
+      };
+      laneBtns.forEach(b => b.onclick = () => { dodgeLane = Number(b.dataset.lane); paintLane(); });
+      paintLane();
+      startTicker(() => {
+        if (!track || !document.body.contains(track)) { clearInterval(gameTicker); return; }
+        const elapsed = serverNow() - g.startTs;
+        const step = Math.floor(elapsed / g.stepMs);
+        if (step < 0 || step >= g.totalSteps) { if (obs) obs.style.opacity = '0'; return; }
+        const prog = (elapsed - step * g.stepMs) / g.stepMs;
+        if (obs) {
+          obs.style.opacity = '1';
+          obs.style.left = `calc(${g.obstacles[step] * 33.33}% + 8px)`;
+          obs.style.width = 'calc(33.33% - 16px)';
+          obs.style.top = `calc(${prog * 78}% )`;
+        }
+        if (!dodgeSent.has(step)) { dodgeSent.add(step); gmove({ step, lane:dodgeLane }); }
+      });
+      return;
+    }
+    case 'flash': case 'flash4': case 'flash5': {
+      const size = g.size;
+      const showing = serverNow() < g.showUntil && !g.winner;
+      setStatus(g.winner ? fin : (showing ? t('watchPattern') : `${t('repeatPattern')} · ${g.myProgress}/${g.seq.length}`));
+      let h = `<div class="flash-grid" style="grid-template-columns:repeat(${size},54px)">`;
+      for (let i=0;i<size*size;i++) h += `<button data-fi="${i}" ${showing||g.winner?'disabled':''}>${showing?'':''}</button>`;
+      h += '</div>';
+      boardHTML(h);
+      const btns = document.querySelectorAll('[data-fi]');
+      if (showing) {
+        startTicker(() => {
+          if (!document.body.contains(btns[0])) { clearInterval(gameTicker); return; }
+          const idx = Math.floor((serverNow() - (g.showUntil - (g.seq.length * 650 + 400))) / 650);
+          btns.forEach((b,i) => b.classList.toggle('lit', i === g.seq[idx] && serverNow() < g.showUntil));
+        });
+      }
+      btns.forEach(b => b.onclick = () => gmove({ index:Number(b.dataset.fi) }));
+      return;
+    }
+    case 'bounce': {
+      const myAtt = g.attempts[mine];
+      setStatus(g.winner ? fin : `${t('attemptsN')(myAtt)}${g.best[mine]!==null ? ' · ' + t('bestDist')(g.best[mine]) : ''}`);
+      const tgt = g.target;
+      const shotPath = sh => sh ? '<polyline points="' + sh.points.map(p => p.x + ',' + p.y).join(' ') + '" fill="none" stroke="#a63a70" stroke-width="1.6"/>' : '';
+      boardHTML(`<svg viewBox="0 0 100 100" style="width:min(320px,88vw);margin:8px auto;display:block;background:var(--low);border:1px solid var(--outline);border-radius:12px" id="bounceSvg">
+        ${shotPath(g.lastShot[mine])}${shotPath(g.lastShot[o])}
+        <polyline id="bouncePreview" points="" fill="none" stroke="#1d9d63" stroke-width="1.4" stroke-dasharray="3 2"/>
+        <circle cx="${tgt.x}" cy="${tgt.y}" r="4.5" fill="#e0393e"/><circle cx="${tgt.x}" cy="${tgt.y}" r="1.8" fill="#fff"/>
+        <circle cx="8" cy="88" r="3" fill="var(--on-surface)"/></svg>
+        <div style="max-width:440px;margin:0 auto">
+          <label class="field-label">${esc(t('angle'))}: <span id="angVal">-45°</span></label>
+          <input type="range" id="angRange" min="-85" max="-5" value="-45" style="width:100%;accent-color:var(--primary-text)" ${myAtt>=5||g.winner?'disabled':''}>
+          <label class="field-label">${esc(t('power'))}: <span id="powVal">70</span></label>
+          <input type="range" id="powRange" min="30" max="100" value="70" style="width:100%;accent-color:var(--primary-text)" ${myAtt>=5||g.winner?'disabled':''}>
+          <div style="text-align:center;margin-top:8px"><button class="big-action" id="bounceBtn" ${myAtt>=5||g.winner?'disabled':''}>⛳ ${esc(t('shoot'))}</button></div>
+        </div>`);
+      const preview = $('bouncePreview');
+      const simPreview = (ang, pow) => {
+        let x = 8, y = 88, rad = ang * Math.PI / 180, sp = pow * 0.55;
+        let vx = Math.cos(rad) * sp, vy = Math.sin(rad) * sp;
+        const pts = [x+','+y]; const dt = 1/60;
+        for (let i=0;i<360;i++) {
+          vy += 55*dt; x += vx*dt; y += vy*dt;
+          if (x<2){x=2;vx=Math.abs(vx)*0.9;} if (x>98){x=98;vx=-Math.abs(vx)*0.9;}
+          if (y<2){y=2;vy=Math.abs(vy)*0.9;}
+          if (y>96){y=96; if (Math.abs(vy)<14) break; vy=-Math.abs(vy)*0.72; vx*=0.94;}
+          if (i%3===0) pts.push(Math.round(x*10)/10+','+Math.round(y*10)/10);
+          if (Math.hypot(vx,vy)<3 && y>90) break;
+        }
+        return pts.join(' ');
+      };
+      const upd = () => {
+        const a = Number($('angRange').value), p = Number($('powRange').value);
+        $('angVal').textContent = a + '°'; $('powVal').textContent = p;
+        if (preview) preview.setAttribute('points', simPreview(a, p));
+      };
+      const ar = $('angRange'), pr = $('powRange');
+      if (ar && pr) { ar.addEventListener('input', upd); pr.addEventListener('input', upd); upd(); }
+      const bb = $('bounceBtn');
+      if (bb) bb.onclick = () => gmove({ angle:Number($('angRange').value), power:Number($('powRange').value) });
+      return;
+    }
+    case 'guess': {
+      setStatus(g.winner ? fin : (myTurn ? t('yourTurn') : t('theirTurn')));
+      let h = `<div class="guess-list">${g.guesses.map(gu => `<span class="guess-chip">${gu.by===mine?t('you'):t('stranger')}: ${gu.value} ${gu.hint==='correct'?t('hintCorrect'):gu.hint==='higher'?t('hintHigher'):t('hintLower')}</span>`).join('')}</div>`;
+      if (!g.winner && myTurn) {
+        h += `<form id="guessForm" style="display:flex;gap:8px;justify-content:center;margin-top:10px;flex-wrap:wrap">
+          <input class="text-input" id="guessInput" type="number" min="1" max="100" required style="max-width:160px" placeholder="${esc(t('enterNumber'))}">
+          <button class="gbtn accent">🔢 ${esc(t('guessBtn'))}</button></form>`;
+      }
+      boardHTML(h);
+      const gf = $('guessForm');
+      if (gf) gf.onsubmit = e => { e.preventDefault(); gmove({ value:Number($('guessInput').value) }); };
+      return;
+    }
+    default: {
+      setStatus(fin); boardHTML('');
+    }
   }
 }
+
+const TOT_PROMPTS_CLIENT = [
+  ['Cats','Dogs'],['Beach','Mountains'],['City','Countryside'],['Tea','Coffee'],['Summer','Winter'],
+  ['Books','Movies'],['Morning person','Night owl'],['Sweet','Savoury'],['Train','Plane'],['Socks','Shoes'],
+  ['Singing','Dancing'],['Saving money','Spending money'],['Planned trip','Last-minute trip'],['Window seat','Aisle seat'],
+  ['Photos','Videos'],['Texting','Calling'],['Comedy','Horror'],['Spicy','Mild']
+];
+const WYR_PROMPTS_CLIENT = [
+  ['Always arrive 10 minutes late','Always arrive 20 minutes early'],
+  ['Never use social media again','Never watch a series again'],
+  ['Live without music','Live without films'],
+  ['Always speak every language badly','Be fluent in one language'],
+  ['Fly everywhere','Never fly again'],
+  ['Know the date of your death','Know how you will die'],
+  ['Always lose your phone','Always lose your keys'],
+  ['Live in a treehouse','Live in a lighthouse'],
+  ['Always sing instead of speak','Always dance everywhere'],
+  ['A year of free food','A year of free travel'],
+  ['Be able to fly','Be invisible'],
+  ['Fight a duck-sized horse','Fight a horse-sized duck'],
+  ['Always itchy socks','Always wet shoes'],
+  ['Only whisper','Only shout'],
+  ['Eat the same meal forever','Never eat your favourite meal again'],
+  ['Know all languages','Play every instrument']
+];
+const STORY_EMOJIS = ['🐶','🐱','🚀','🌙','🍎','⚽','🎸','🌊','🏔️','🐙','🦉','🎈','🍕','🚲','🌸','🔥','❄️','🌈','🍩','🎩','🐝','🦋','🍦','⛵'];
 
 /* ---------------- banned ---------------- */
 function fmtUntil(until){
@@ -1698,10 +2699,6 @@ function showBanned(m){
   if(socket){ try{socket.disconnect();}catch(e){} socket=null; }
 }
 $('bannedHomeBtn').addEventListener('click', ()=>showView('home'));
-$('resetIdentityBtn').addEventListener('click', ()=>{
-  store.del('sc_visitor'); try{ sessionStorage.clear(); }catch(e){}
-  location.href=location.pathname;
-});
 
 /* ---------------- share ---------------- */
 document.querySelectorAll('.js-share').forEach(btn=>{
@@ -1717,32 +2714,40 @@ document.querySelectorAll('.js-share').forEach(btn=>{
 
 /* ---------------- Next letters ---------------- */
 let currentLetter=null;
-$('nextBtn').addEventListener('click', ()=>showView('next'));
+$('nextBtn').addEventListener('click', ()=>{ showView('next'); refreshMyLetters(); });
 $('nextBack').addEventListener('click', ()=>showView('home'));
 $('letterInput').addEventListener('input', e=>{ $('letterCount').textContent=`${e.target.value.length} / 1000`; });
 $('leaveLetterBtn').addEventListener('click', async ()=>{
   const text=$('letterInput').value.trim();
   if(!text) return;
   try{
-    const r=await fetch('/api/letters',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({visitorId,text,countryCode:myCountry})});
+    const r=await fetch('/api/letters',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({visitorId,text,countryCode:myCountry,allowReply:$('letterAllowReply').checked})});
     const data=await r.json().catch(()=>({}));
     if(!r.ok){ toast(data.error==='personal_data'?t('msgBlockedPersonal'):t('letterErr'),'err'); return; }
     $('letterInput').value=''; $('letterCount').textContent='0 / 1000';
     const ok=$('leaveLetterOk'); ok.hidden=false; ok.textContent=t('letterLeft');
     toast(t('letterLeft'),'ok');
+    refreshMyLetters();
   }catch(e){ toast(t('letterErr'),'err'); }
 });
 function applyLetter(letter){
   currentLetter=letter;
-  const has=!!letter;
+  const has=!!(letter && letter.text);
   $('letterContent').hidden=!has;
   $('noLetterTxt').hidden=has;
   $('readLetterBtn').style.display=has?'none':'';
   $('keptNote').hidden=true;
+  $('replyBox').hidden=true;
   if(has){
     $('letterText').textContent=letter.text;
     const who=letter.country&&letter.country!=='XX' ? `${flagEmoji(letter.country)} ${countryName(letter.country)}` : t('aStranger');
     $('letterMeta').textContent=t('letterFrom').replace('{who}',who)+' · '+new Date(letter.createdAt).toLocaleDateString(lang==='ar'?'ar':'en',{day:'numeric',month:'short',year:'numeric'});
+    if(letter.hasReply){
+      $('keptNote').hidden=false; $('keptNote').textContent=t('replyAlready');
+    } else if(letter.allowReply!==false){
+      $('replyBox').hidden=false;
+      $('replyInput').value='';
+    }
   }
 }
 async function fetchNextLetter(){
@@ -1770,6 +2775,61 @@ $('keepLetterBtn').addEventListener('click', async ()=>{
   setTimeout(()=>{ $('passLetterBtn').hidden=false; $('keepLetterBtn').hidden=false; }, 600);
 });
 
+$('sendReplyBtn').addEventListener('click', async ()=>{
+  if(!currentLetter) return;
+  const text=$('replyInput').value.trim();
+  if(!text) return;
+  try{
+    const r=await fetch(`/api/letters/${currentLetter.id}/reply`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({visitorId,text,countryCode:myCountry})});
+    const data=await r.json().catch(()=>({}));
+    if(!r.ok){
+      const map={already_replied:t('replyAlready'),replies_off:t('repliesOff'),personal_data:t('msgBlockedPersonal')};
+      toast(map[data.error]||t('letterErr'),'err'); return;
+    }
+    toast(t('replySent'),'ok');
+    currentLetter.hasReply=true;
+    applyLetter(currentLetter);
+  }catch(e){ toast(t('letterErr'),'err'); }
+});
+async function refreshMyLetters(){
+  const box=$('myLettersList'); if(!box) return;
+  try{
+    const r=await fetch(`/api/letters/mine?visitorId=${encodeURIComponent(visitorId)}`);
+    const data=await r.json().catch(()=>({letters:[]}));
+    const letters=data.letters||[];
+    $('myLettersEmpty').hidden = letters.length>0;
+    box.innerHTML='';
+    letters.forEach(l=>{
+      const item=document.createElement('div');
+      item.style.cssText='border:1px solid var(--outline);border-radius:12px;padding:12px 14px;margin-bottom:10px;background:var(--lowest)';
+      const meta=document.createElement('div'); meta.className='small-note';
+      const who=l.country&&l.country!=='XX' ? `${flagEmoji(l.country)} ${countryName(l.country)}` : t('aStranger');
+      meta.textContent=who+' · '+new Date(l.createdAt).toLocaleDateString(lang==='ar'?'ar':'en',{day:'numeric',month:'short',year:'numeric'});
+      const body=document.createElement('div'); body.style.cssText='margin:8px 0;white-space:pre-wrap;line-height:1.6';
+      body.textContent = l.text ? l.text : t('letterKeptTag');
+      item.append(meta,body);
+      if(l.reply){
+        const rep=document.createElement('div');
+        rep.style.cssText='border-top:1px dashed var(--outline);padding-top:8px;margin-top:8px';
+        const rh=document.createElement('div'); rh.className='small-note'; rh.textContent=t('letterReplyLabel');
+        const rt=document.createElement('div'); rt.style.cssText='white-space:pre-wrap;line-height:1.6;margin-top:4px';
+        const rwho=l.reply.country&&l.reply.country!=='XX' ? `${flagEmoji(l.reply.country)} ${countryName(l.reply.country)}` : t('aStranger');
+        rh.textContent=t('letterReplyLabel')+' · '+rwho;
+        rt.textContent=l.reply.text;
+        rep.append(rh,rt); item.appendChild(rep);
+      } else if(l.text){
+        const nr=document.createElement('div'); nr.className='small-note'; nr.textContent=t('noReplyYet'); item.appendChild(nr);
+      }
+      const del=document.createElement('button'); del.type='button'; del.className='btn'; del.style.marginTop='10px'; del.textContent='🗑 '+t('deleteLetter');
+      del.onclick=async ()=>{
+        try{ await fetch(`/api/letters/${l.id}/delete`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({visitorId})}); }catch(e){}
+        refreshMyLetters();
+      };
+      item.appendChild(del);
+      box.appendChild(item);
+    });
+  }catch(e){}
+}
 /* ---------------- keyboard ---------------- */
 document.addEventListener('keydown', e=>{
   if(!$('legalModal').hidden){ if(e.key==='Escape') $('legalModal').hidden=true; return; }
@@ -1777,6 +2837,7 @@ document.addEventListener('keydown', e=>{
   if(e.key==='Escape'){
     if(!$('reportMenu').hidden){ closeReportMenu(); return; }
     if(!$('stickersPop').hidden){ $('stickersPop').hidden=true; return; }
+    if(!$('gamesPop').hidden){ $('gamesPop').hidden=true; return; }
     if(!$('gamePanel').hidden && !$('gamePlay').hidden){ return; }
     if(inChatNow()){ doSkip(false); }
     else if(searchingNow()){ if(socket) socket.emit('cancelQueue'); mode='idle'; showView('home'); }
@@ -1799,7 +2860,7 @@ const LEGAL = {
     <li>Impersonate a real person or organisation to mislead.</li>
     <li>Spam, advertising, scams or harmful links.</li>
     <li>Bots/scripts, collecting data about users, overloading the service, or circumventing bans.</li></ul>
-    <h3>3. Reporting &amp; enforcement (our improved rules)</h3><ul>
+    <h3>3. Reporting &amp; enforcement</h3><ul>
     <li>Use the <b>🚩 Report</b> button in any chat (or on the screen right after a chat ends). Pick a reason — reports include a copy of that conversation from your browser as evidence.</li>
     <li><b>Minor-safety reports:</b> instant ban (30 days first time, permanent on repeat), may be referred to authorities.</li>
     <li><b>3 reports from different people within 24 hours:</b> automatic 24-hour ban.</li>
@@ -1825,7 +2886,7 @@ const LEGAL = {
     <li>انتحال شخصية حد حقيقي أو جهة بهدف التضليل.</li>
     <li>سبام أو إعلانات أو نصب أو لينكات ضارة.</li>
     <li>بوتات/سكربتات، جمع بيانات عن المستخدمين، الضغط على الخدمة، أو التحايل على الحظر.</li></ul>
-    <h3>3. الإبلاغ والعقوبات (قواعدنا المطوّرة)</h3><ul>
+    <h3>3. الإبلاغ والعقوبات</h3><ul>
     <li>استخدم زرار <b>🚩 الإبلاغ</b> في أي محادثة (أو الشاشة اللي بعد انتهائها). اختار السبب — البلاغ بيتضمن نسخة من المحادثة من متصفحك كدليل.</li>
     <li><b>بلاغات القُصّر:</b> حظر فوري (30 يوم أول مرة، نهائي في التكرار)، وممكن تتحول للجهات المختصة.</li>
     <li><b>3 بلاغات من ناس مختلفة خلال 24 ساعة:</b> حظر تلقائي 24 ساعة.</li>
@@ -1843,8 +2904,8 @@ const LEGAL = {
     <li><b>Messages:</b> relayed through server memory only, not written to disk. Safety filters (personal-data, spam links, minor-safety patterns) run on the server — which is the trade-off that makes real moderation possible. Unlike fully end-to-end-encrypted designs, the server <i>can</i> filter abuse; in exchange, reported conversations can be evidenced and acted on.</li>
     <li><b>Country:</b> shown to your match only if you leave “Show my country” on. Derived from your connection / browser locale — never a precise location.</li>
     <li><b>Random visitor ID:</b> your browser keeps a random code. It links your blocks and any reports/bans. It contains no personal data.</li>
-    <li><b>Network address:</b> only a salted hash is kept, and only to enforce bans and rate limits. Raw IPs are not stored in the database.</li></ul>
-    <h3>Reports</h3><p>A report stores: the reason, your optional details, the conversation snapshot you chose to send, both visitor IDs (hashed network/device fingerprints for the reported person), country labels and timestamps. Reporters are pseudonymous (random IDs). Reports are kept for moderation and audit; in production, define a retention period (suggested: delete snapshots after review + 30 days).</p>
+    <li><b>Network address &amp; device (report/ban evidence only):</b> for enforcement we keep a salted hash of your IP and device fingerprint, plus — only inside reports and bans — an encrypted snapshot of the IP address, device/browser type, timezone and language, and city/region/ASN data when your connection provides it (e.g. via Cloudflare). The IP and user-agent are stored encrypted at rest and are visible only to the owner or moderators explicitly granted that permission. We never request precise GPS location, and your match never sees any of this — they only see your country if you leave “Show my country” on.</li></ul>
+    <h3>Reports</h3><p>A report stores: the reason, your optional details, the conversation snapshot you chose to send, both visitor IDs, timestamps, and the moderation-evidence snapshot described above (hashed fingerprints for everyone; encrypted IP/device/network details for the reported person). Only the owner and moderators with the evidence permission can view the unmasked network details, and moderators must review the evidence before any manual ban. Reports are kept for moderation and audit; after a report is reviewed, its snapshots are deleted within 30 days.</p>
     <h3>Blocks</h3><p>Block relationships (your random ID → their random ID) are stored so you are never matched again.</p>
     <h3>What we never do</h3><ul><li>We do not sell data or share it for marketing.</li><li>The other person can copy anything you send — never share secrets.</li></ul>`},
     ar:{title:'سياسة الخصوصية',html:`
@@ -1853,12 +2914,12 @@ const LEGAL = {
     <li><b>الرسائل:</b> بتتمر في ذاكرة السيرفر بس ومش بتتكتب على ديسك. فلاتر الأمان (البيانات الشخصية، لينكات السبام، أنماط القُصّر) شغالة على السيرفر — وده المقابل اللي بيخلي الإشراف الحقيقي ممكن. عكس التصميمات المشفرة بالكامل من الطرف للطرف، السيرفر <i>يقدر</i> يفلتر الإساءة؛ وفي المقابل المحادثات المُبلّغ عنها تقدر تتثبت ويتصرف عليها.</li>
     <li><b>البلد:</b> بتظهر للي بتتقابل معاه بس لو سايب «إظهار بلدي» شغال. مستخرجة من الاتصال/لغة المتصفح — عمرها ما تبقى موقع دقيق.</li>
     <li><b>معرّف الزائر العشوائي:</b> متصفحك بيخزن كود عشوائي بيربط الحظر والبلاغات والحظور بتوعك. مفيهوش أي بيانات شخصية.</li>
-    <li><b>عنوان الشبكة:</b> هاش مُملّح بس اللي بيتحفظ، وفقط لتنفيذ الحظر وحدود السرعة. الـIP الخالص مش بيتحفظ في قاعدة البيانات.</li></ul>
-    <h3>البلاغات</h3><p>البلاغ بيخزن: السبب، وتفاصيلك الاختيارية، ونسخة المحادثة اللي اخترت تبعتها، ومعرّفي الزائرين (وبصمات هاش للشبكة/الجهاز للمُبلّغ عنه)، وتصنيفات البلد والوقت. المُبلّغين مجهولين بأكواد عشوائية. البلاغات بتتحفظ للإشراف والمراجعة؛ في الإنتاج حدد مدة حفظ (المقترح: مسح النسخ بعد المراجعة + 30 يوم).</p>
+    <li><b>عنوان الشبكة ونوع الجهاز (لأدلة البلاغات والحظر فقط):</b> لتنفيذ الحظر بنحتفظ بهاش مُملّح لعنوان الشبكة وبصمة الجهاز، وكمان — جوه البلاغات والحظور بس — لقطة مشفرة من عنوان الـIP ونوع الجهاز/المتصفح والمنطقة الزمنية واللغة وبيانات المدينة/المنطقة/الشبكة لما الاتصال يوفرها (مثلاً من Cloudflare). الـIP وبيانات المتصفح متخزنة مشفرة ومبتظهرش إلا للمدير أو المشرفين اللي عندهم الصلاحية دي صراحة. عمرنا ما بنطلب موقع GPS دقيق، والطرف اللي بتقابله مش بيشوف أي حاجة من دي — بيشوف بلدك بس لو سايب «إظهار بلدي» شغال.</li></ul>
+    <h3>البلاغات</h3><p>البلاغ بيخزن: السبب، وتفاصيلك الاختيارية، ونسخة المحادثة اللي اخترت تبعتها، ومعرّفي الزائرين، والأوقات، ولقطة أدلة الإشراف الموصوفة فوق (هاشات للشبكة/الجهاز للكل، وبيانات IP وجهاز وشبكة مشفرة للمُبلَّغ عنه). المدير بس والمشرفين بصلاحية عرض الأدلة يقدروا يشوفوا بيانات الشبكة غير المقنّعة، والمشرف لازم يراجع الدليل قبل أي حظر يدوي. البلاغات بتتحفظ للإشراف والمراجعة، وبعد مراجعة البلاغ بتتمسح نسخه خلال 30 يوم.</p>
     <h3>الحظر</h3><p>علاقات الحظر (معرّفك العشوائي ← معرّفهم) بتتحفظ عشان ما تتقابلوش تاني أبداً.</p>
     <h3>اللي عمرنا ما بنعمله</h3><ul><li>ما بنبيعش بيانات ولا بنشاركها للتسويق.</li><li>الطرف التاني يقدر ينسخ أي حاجة تبعتها — ما تشاركش أسرار أبداً.</li></ul>`}},
   safety:{en:{title:'Safety & Ban Rules',html:`
-    <p>This page is the public version of our enforcement ladder. Predictable rules = fewer bad actors testing the limits.</p>
+    <p>These are the rules we enforce, step by step. Predictable rules = fewer bad actors testing the limits.</p>
     <h3>The ladder</h3><ul>
     <li><b>1 report:</b> logged, reviewed by a moderator; you are never matched with that person again.</li>
     <li><b>Minor-safety (sexual content involving under-18s):</b> immediate 30-day ban, permanent on repeat; may be reported to authorities. The offending message is blocked before delivery.</li>
@@ -1873,7 +2934,7 @@ const LEGAL = {
     <li>Blocked pairs (and reported pairs) are never re-matched. You are not immediately re-matched with the same person after a skip.</li></ul>
     <h3>Your part</h3><ul><li>Never share personal details or social handles.</li><li>Report early — evidence is captured from your browser at report time.</li><li>When in real danger, contact local emergency services.</li></ul>`},
     ar:{title:'قواعد الأمان والحظر',html:`
-    <p>الصفحة دي هي النسخة العلنية من قائمة عقوباتنا. قواعد واضحة = ناس مسيئة أقل بيختبروا الحدود.</p>
+    <p>دي قواعد التنفيذ بتاعتنا خطوة بخطوة. قواعد واضحة = ناس مسيئة أقل بيختبروا الحدود.</p>
     <h3>قائمة العقوبات</h3><ul>
     <li><b>بلاغ واحد:</b> بيتسجل ويراجعه مشرف؛ وعمرك ما هتقابل الشخص ده تاني.</li>
     <li><b>القُصّر (محتوى جنسي يخص تحت 18):</b> حظر فوري 30 يوم، ونهائي في التكرار؛ وممكن يتحول للجهات المختصة. الرسالة المسيئة بتتمنع قبل ما توصل.</li>
@@ -1921,7 +2982,6 @@ function applyLang(){
   $('backBtn').title=t('leaveChat');
   $('moreBtn').setAttribute('aria-label', 'More about this chat');
   $('moreBtn').title='More about this chat';
-  $('resetIdentityBtn').querySelector('span') && ($('resetIdentityBtn').innerHTML='🧪 <span>'+esc(t('resetId'))+'</span>');
   if(activePanel) $('panelTitle').textContent=PANEL_TITLES[activePanel]();
   renderFriends(); renderHistory(); renderPassport(); renderBlocked();
   updateKeepCard(); updateSkipBtn(); updateFlagButton(); updateProfileBlock();
@@ -1942,6 +3002,7 @@ $('startBtn').addEventListener('click', startChatFlow);
   const same=store.get('sc_pref_same', false);
   document.querySelectorAll('#meetSeg button').forEach(b=>b.classList.toggle('on', (b.dataset.meet==='same')===!!same));
   $('prefShow').checked = store.get('sc_pref_show', true);
+  $('prefRegion').value = store.get('sc_pref_region', 'anywhere');
 })();
 applyTheme();
 renderInterests();
@@ -1954,6 +3015,7 @@ ensureSocket();
 socket.emit('getMyBlocks');
 fetch('/api/stats').then(r=>r.json()).then(s=>{ setOnline(s.online); }).catch(()=>{});
 setInterval(()=>{ fetch('/api/stats').then(r=>r.json()).then(s=>{ setOnline(s.online); }).catch(()=>{}); },15000);
+setInterval(()=>{ if(socket && friends.length) socket.emit('friendStatus', { ids: friends.map(f=>f.id) }); },8000);
 })();
 </script>
 </body>

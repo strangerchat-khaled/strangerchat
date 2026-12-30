@@ -1,127 +1,299 @@
 <!doctype html>
-<html lang="en" dir="ltr">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Moderation — StrangerChat Admin</title>
+<title>لوحة الإشراف — StrangerChat</title>
 <style>
 :root{--primary:#33251b;--pink:#a63a70;--accent:#f5c451;--surface:#fbf5eb;--card:#fffdf8;--line:#e3d4bd;--muted:#6e5847;--err:#ba1a1a;--errbg:#ffdad6;--ok:#1b6b46;--okbg:#e1f2e8}
 *{box-sizing:border-box}body{margin:0;background:var(--surface);color:var(--primary);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
-.wrap{max-width:1080px;margin:0 auto;padding:20px}
+.wrap{max-width:1120px;margin:0 auto;padding:20px}
 h1{font-size:26px;margin:6px 0 4px}h1 .p{color:var(--pink)}
+h2{font-size:17px;margin:0 0 10px}
 .sub{color:var(--muted);font-size:14px;margin-bottom:18px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}
 input,select{padding:11px 13px;border-radius:11px;border:1px solid var(--line);background:var(--card);color:var(--primary);font:inherit}
+input[type=checkbox]{width:18px;height:18px;accent-color:var(--pink);padding:0}
 label{font-size:13px;font-weight:700;color:var(--muted);display:block;margin-bottom:6px}
 .btn{border:1px solid var(--line);background:var(--card);color:var(--primary);border-radius:10px;padding:9px 14px;font-weight:700;cursor:pointer;font:inherit}
 .btn:hover{filter:brightness(.97)}
 .btn.primary{background:var(--accent);border-color:transparent}
 .btn.danger{background:var(--err);color:#fff;border-color:transparent}
 .btn.small{padding:6px 10px;font-size:13px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:16px}
 .stat{text-align:center}
 .stat .n{font-size:30px;font-weight:800}
 .stat .l{color:var(--muted);font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.4px}
 .chip{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:800;background:#f2e7d5}
 .chip.crit{background:var(--err);color:#fff}.chip.high{background:var(--accent)}
-.chip.st-pending{background:var(--errbg)}.chip.st-actioned{background:var(--okbg)}.chip.st-dismissed{background:#e7e0d4;color:var(--muted)}
+.chip.st-pending{background:var(--errbg)}.chip.st-reviewed{background:#fdeeda}.chip.st-actioned{background:var(--okbg)}.chip.st-dismissed{background:#e7e0d4;color:var(--muted)}
+.chip.role-owner{background:var(--primary);color:var(--surface)}
 table{width:100%;border-collapse:collapse;font-size:13.5px}
-th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th,td{text-align:right;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
 th{color:var(--muted);font-size:12px;text-transform:uppercase}
 .mono{font-family:ui-monospace,monospace;font-size:12.5px;word-break:break-all}
-.transcript{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:8px;max-height:220px;overflow:auto;font-size:13px;line-height:1.6}
+.transcript{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:8px;max-height:240px;overflow:auto;font-size:13px;line-height:1.6}
 .transcript .rep{color:var(--err);font-weight:700}
-.row-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.row-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;align-items:center}
 .note{background:var(--errbg);border-radius:12px;padding:12px 14px;font-size:13.5px;line-height:1.6;margin-bottom:14px}
-.tabs{display:flex;gap:8px;margin-bottom:14px}
+.note.info{background:#e0f0fa}
+.tabs{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
 .tabs .btn.active{background:var(--primary);color:var(--surface)}
 .empty{color:var(--muted);text-align:center;padding:26px}
 [hidden]{display:none!important}
+.ev-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px 16px;margin-top:8px;font-size:13px}
+.ev-grid .k{color:var(--muted);font-weight:700}
+.ev-grid .locked{color:var(--err);font-weight:700}
+.perm-checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px;margin:10px 0}
+.perm-checks label{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--primary);font-weight:600;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:9px 11px;cursor:pointer}
+.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.err-msg{color:var(--err);font-weight:700}
+.ok-msg{color:var(--ok);font-weight:700}
+.userbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <h1>🛠️ Moderation <span class="p">Dashboard</span></h1>
-  <div class="sub">Reports, auto-ban review, manual bans. Dev password is <b>admin123</b> — set <span class="mono">ADMIN_PASSWORD</span> in production.</div>
+  <h1>🛠️ لوحة <span class="p">الإشراف</span></h1>
+  <div class="sub">مراجعة البلاغات بالأدلة أولاً، وبعدين الحظر بالمدة اللي تحددها صلاحياتك. الدخول من <span class="mono">/admin</span> فقط، بحساب مدير أو مشرف.</div>
 
   <div class="card" id="loginCard">
-    <label for="pw">Admin password</label>
-    <div style="display:flex;gap:8px;flex-wrap:wrap">
-      <input type="password" id="pw" placeholder="••••••••" style="flex:1;min-width:200px">
-      <button class="btn primary" id="loginBtn">Log in</button>
+    <h2>تسجيل الدخول</h2>
+    <div class="form-grid">
+      <div><label for="loginUser">اسم المستخدم</label><input id="loginUser" autocomplete="username" style="width:100%"></div>
+      <div><label for="pw">كلمة السر</label><input type="password" id="pw" autocomplete="current-password" style="width:100%"></div>
     </div>
-    <p id="loginErr" style="color:var(--err);font-weight:700"></p>
+    <div class="row-actions"><button class="btn primary" id="loginBtn">دخول</button></div>
+    <p id="loginErr" class="err-msg"></p>
+    <p id="loginInfo" style="color:var(--muted);font-size:13px"></p>
+  </div>
+
+  <div class="card" id="registerCard" hidden>
+    <h2>طلب حساب مشرف جديد</h2>
+    <p style="color:var(--muted);font-size:13px;margin-top:0">الحساب بيُنشأ في وضع «قيد الانتظار» ولازم المدير يعتمده ويحدد صلاحياته قبل ما يقدر يدخل.</p>
+    <div class="form-grid">
+      <div><label for="regUser">اسم المستخدم</label><input id="regUser" autocomplete="username" style="width:100%"></div>
+      <div><label for="regName">الاسم المعروض</label><input id="regName" style="width:100%"></div>
+      <div><label for="regPw">كلمة السر (10 أحرف على الأقل)</label><input type="password" id="regPw" autocomplete="new-password" style="width:100%"></div>
+    </div>
+    <div class="row-actions"><button class="btn" id="registerBtn">إرسال طلب الحساب</button></div>
+    <p id="regMsg" style="font-weight:700"></p>
   </div>
 
   <div id="dash" hidden>
-    <div class="note">⚠️ <b>Enforcement ladder (auto):</b> minor-safety → instant 30d ban · 3 distinct reporters/24h → 24h ban · 5 distinct/7d → 7d ban · repeat after ban → escalate → permanent. Manual bans below override everything.</div>
-    <div class="stats">
-      <div class="card stat"><div class="n" id="stOnline">–</div><div class="l">Online</div></div>
-      <div class="card stat"><div class="n" id="stQueued">–</div><div class="l">Queued</div></div>
-      <div class="card stat"><div class="n" id="stChats">–</div><div class="l">Active chats</div></div>
-      <div class="card stat"><div class="n" id="stChatsToday">–</div><div class="l">Chats today</div></div>
-      <div class="card stat"><div class="n" id="stPending">–</div><div class="l">Pending reports</div></div>
-      <div class="card stat"><div class="n" id="stBans">–</div><div class="l">Active bans</div></div>
+    <div class="card userbar">
+      <span style="font-size:20px">👤</span>
+      <b id="userName"></b>
+      <span class="chip" id="userRole"></span>
+      <span id="userPerms"></span>
+      <button class="btn small" id="logoutBtn" style="margin-inline-start:auto">تسجيل الخروج</button>
+    </div>
+
+    <div class="note">⚠️ <b>سلم العقوبات التلقائي:</b> أي محتوى يخص قُصّر ← حظر فوري 30 يوم (ونهائي في التكرار) · 3 بلاغات من ناس مختلفة في 24 ساعة ← 24 ساعة · 5 في 7 أيام ← 7 أيام · تكرار بعد حظر سابق ← تصعيد ×7 ثم نهائي. الحظر اليدوي من هنا يلغي أي عقوبة أخف، والمشرف يقدر يحظر بس بعد مراجعة البلاغ ونص المحادثة.</div>
+
+    <div class="stats" id="statsRow">
+      <div class="card stat"><div class="n" id="stOnline">–</div><div class="l">متصل</div></div>
+      <div class="card stat"><div class="n" id="stQueued">–</div><div class="l">في الانتظار</div></div>
+      <div class="card stat"><div class="n" id="stChats">–</div><div class="l">محادثات شغالة</div></div>
+      <div class="card stat"><div class="n" id="stChatsToday">–</div><div class="l">محادثات النهاردة</div></div>
+      <div class="card stat"><div class="n" id="stPending">–</div><div class="l">بلاغات معلّقة</div></div>
+      <div class="card stat"><div class="n" id="stBans">–</div><div class="l">حظور نشطة</div></div>
     </div>
 
     <div class="tabs">
-      <button class="btn active" id="tabReports">🚩 Reports</button>
-      <button class="btn" id="tabBans">⛔ Bans</button>
-      <button class="btn" id="refreshBtn">🔄 Refresh</button>
-      <select id="statusFilter" title="Filter by status">
-        <option value="">All statuses</option><option value="pending">Pending</option><option value="actioned">Actioned</option><option value="dismissed">Dismissed</option>
+      <button class="btn active" id="tabReports">🚩 البلاغات</button>
+      <button class="btn" id="tabBans">⛔ الحظور</button>
+      <button class="btn" id="tabMods" hidden>👥 المشرفون</button>
+      <button class="btn" id="tabAudit" hidden>📜 سجل الإجراءات</button>
+      <button class="btn" id="refreshBtn">🔄 تحديث</button>
+      <select id="statusFilter" title="تصفية حسب الحالة">
+        <option value="">كل الحالات</option><option value="pending">معلّق</option><option value="reviewed">تمت مراجعته</option><option value="actioned">تم الإجراء</option><option value="dismissed">مرفوض</option>
       </select>
-      <button class="btn" id="logoutBtn" style="margin-inline-start:auto">Log out</button>
     </div>
 
     <div id="reportsView"></div>
     <div id="bansView" hidden></div>
+    <div id="modsView" hidden></div>
+    <div id="auditView" hidden></div>
   </div>
 </div>
 
 <script>
 const $ = id => document.getElementById(id);
-let token = localStorage.getItem('sc_admin_token') || '';
+let token = '', currentUser = null, view = 'reports';
 const REASONS = {
-  minor_safety:['Seems under 18','crit'],
-  sexual_unwanted:['Sexual or inappropriate','high'],
-  harassment:['Rude or harassing','high'],
-  hate_speech:['Hate speech',''],
-  threats:['Threats / violence','high'],
-  spam_scam:['Spam, scams or ads',''],
-  personal_data:['Asked for personal data',''],
-  impersonation:['Impersonation',''],
-  self_harm:['Encouraging self-harm','high'],
-  other:['Other','']
+  minor_safety:['يبدو أقل من 18','crit'],
+  sexual_unwanted:['جنسي أو غير مناسب','high'],
+  harassment:['إساءة أو مضايقة','high'],
+  hate_speech:['خطاب كراهية',''],
+  threats:['تهديد / عنف','high'],
+  spam_scam:['سبام أو نصب أو إعلانات',''],
+  personal_data:['طلب بيانات شخصية',''],
+  impersonation:['انتحال شخصية',''],
+  self_harm:['تشجيع إيذاء النفس','high'],
+  other:['أخرى','']
 };
-async function api(path, opts={}){
-  const res = await fetch(path, { headers:{ 'Content-Type':'application/json', 'Authorization':'Bearer '+token }, ...opts });
-  if(res.status===401){ showLogin(); throw new Error('unauthorized'); }
-  return res.json();
-}
+const PERMS = [
+  ['viewReports','عرض البلاغات ونص المحادثة'],
+  ['reviewReports','مراجعة البلاغات وتصنيفها (مراجعة/رفض/إجراء)'],
+  ['banTemporary','حظر لمدة محددة بعد مراجعة البلاغ'],
+  ['banPermanent','حظر نهائي'],
+  ['unban','فك الحظر'],
+  ['viewEvidence','عرض بيانات الشبكة والموقع (IP / مدينة / ASN)']
+];
+const PERM_LABEL = Object.fromEntries(PERMS);
+const ERR_AR = {
+  wrong_credentials:'اسم المستخدم أو كلمة السر غير صحيحة.',
+  owner_not_configured:'لم يتم تعيين حساب المدير بعد. عيّن OWNER_USERNAME و OWNER_PASSWORD في متغيرات البيئة وشغّل السيرفر من جديد.',
+  forbidden:'ليست لديك الصلاحية لتنفيذ هذا الإجراء.',
+  csrf_header_required:'خطأ أمني: أعد تحميل الصفحة وحاول مرة أخرى.',
+  invalid_duration:'مدة الحظر غير صحيحة.',
+  password_too_short:'كلمة السر يجب أن تكون 10 أحرف على الأقل.',
+  invalid_username:'اسم المستخدم غير صالح (3–40 حرف: حروف وأرقام و . _ -).',
+  username_taken:'اسم المستخدم محجوز بالفعل.',
+  too_many_attempts:'محاولات كثيرة. انتظر قليلاً ثم حاول مرة أخرى.',
+  registration_closed:'تسجيل المشرفين الجدد مقفول حالياً (المدير ينشئ الحسابات من هنا).'
+};
 function esc(s){ const d=document.createElement('div'); d.textContent=String(s??''); return d.innerHTML; }
-function fmt(ts){ if(!ts) return 'Permanent'; return new Date(ts).toLocaleString(); }
+function fmt(ts, empty){ if(!ts) return empty||'نهائي'; return new Date(ts).toLocaleString('ar-EG'); }
 function short(id){ return String(id||'').slice(0,10)+'…'; }
+function can(p){ return !!(currentUser && (currentUser.isOwner || (currentUser.permissions && currentUser.permissions[p]))); }
+function isOwner(){ return !!(currentUser && currentUser.isOwner); }
+function errText(e){ return ERR_AR[e] || e || 'حدث خطأ غير متوقع.'; }
 
-function showLogin(){ $('dash').hidden=true; $('loginCard').hidden=false; }
-function showDash(){ $('loginCard').hidden=true; $('dash').hidden=false; loadAll(); }
+async function api(path, opts){
+  opts = opts || {};
+  const headers = { 'Content-Type':'application/json' };
+  if (token) headers.Authorization = 'Bearer ' + token;
+  const method = (opts.method || 'GET').toUpperCase();
+  if (!['GET','HEAD','OPTIONS'].includes(method)) headers['x-sc-admin'] = '1';
+  const res = await fetch(path, { credentials:'include', headers, ...opts });
+  if (res.status === 401) { showLogin(); throw new Error('unauthorized'); }
+  const data = await res.json().catch(()=>({}));
+  if (!res.ok) throw new Error(data.error || ('HTTP ' + res.status));
+  return data;
+}
+function evidenceHTML(ev, title){
+  if (!ev) return '<div class="small-note" style="color:var(--muted);font-size:13px;margin-top:8px">'+esc(title||'بيانات الطرف المُبلَّغ عنه')+': لا توجد بيانات شبكة محفوظة (بلاغ قديم قبل تفعيل الأدلة).</div>';
+  const na = 'غير متاح من الاتصال المباشر (يظهر كاملاً خلف Cloudflare/Proxy يرسل بيانات الموقع)';
+  const rows = [
+    ['البلد', (ev.country && ev.country!=='XX' ? ev.country : '—') + (ev.countrySource==='connection-headers' ? ' (من الاتصال)' : '')],
+    ['المدينة', ev.city || na],
+    ['المنطقة', [ev.region, ev.regionCode].filter(Boolean).join(' — ') || na],
+    ['الشبكة / المزوّد (ISP)', ev.isp || na],
+    ['رقم الشبكة (ASN)', ev.asn || na],
+    ['عنوان IP', ev.ipAddress || '—'],
+    ['الجهاز', [ev.deviceType, ev.os, ev.browser, ev.deviceModel].filter(Boolean).join(' · ') || '—'],
+    ['منطقة المتصفح الزمنية', ev.timezone || '—'],
+    ['لغة المتصفح', ev.language || '—'],
+    ['وقت الالتقاط', ev.capturedAt ? fmt(ev.capturedAt,'—') : '—']
+  ];
+  let h = '<div style="margin-top:10px"><b>'+esc(title||'بيانات الطرف المُبلَّغ عنه')+'</b><div class="ev-grid">';
+  rows.forEach(([k,v])=>{
+    const locked = typeof v === 'string' && v.indexOf('مخفي') === 0;
+    h += '<div><span class="k">'+esc(k)+':</span> <span class="'+(locked?'locked':'')+'">'+esc(v)+'</span></div>';
+  });
+  h += '</div></div>';
+  return h;
+}
+function durationSelect(idAttr, includePermanentLock){
+  let h = '<select data-dur>';
+  h += '<option value="1h">ساعة</option><option value="24h" selected>24 ساعة</option><option value="7d">7 أيام</option><option value="30d">30 يوم</option><option value="90d">90 يوم</option>';
+  h += '<option value="permanent" '+(can('banPermanent')?'':'disabled')+'>نهائي'+(can('banPermanent')?'':' 🔒 (صلاحية banPermanent)')+'</option>';
+  h += '</select>';
+  return h;
+}
+
+function showLogin(){
+  $('dash').hidden = true; $('loginCard').hidden = false; currentUser = null;
+  loadConfig();
+}
+function showDash(user){
+  currentUser = user;
+  $('loginCard').hidden = true; $('registerCard').hidden = true; $('dash').hidden = false;
+  $('userName').textContent = user.displayName || user.username;
+  const roleChip = $('userRole');
+  roleChip.textContent = user.isOwner ? 'المدير' : (user.role === 'senior' ? 'مشرف أول' : 'مشرف');
+  roleChip.className = 'chip' + (user.isOwner ? ' role-owner' : '');
+  const granted = PERMS.filter(([p]) => user.isOwner || (user.permissions && user.permissions[p])).map(([p,l]) => l.split('(')[0].trim());
+  $('userPerms').innerHTML = granted.map(g => '<span class="chip">'+esc(g)+'</span>').join(' ');
+  $('tabMods').hidden = !user.isOwner;
+  $('tabAudit').hidden = !user.isOwner;
+  $('statsRow').hidden = !can('viewReports');
+  $('tabReports').hidden = !can('viewReports');
+  $('tabBans').hidden = !(can('viewReports') || can('banTemporary') || can('banPermanent') || can('unban'));
+  $('statusFilter').hidden = !can('viewReports');
+  if (!can('viewReports') && can('banTemporary')) setView('bans');
+  else if (!can('viewReports')) setView('reports');
+  loadAll();
+}
+async function loadConfig(){
+  try {
+    const cfg = await fetch('/api/admin/config').then(r=>r.json());
+    $('registerCard').hidden = !cfg.registrationOpen;
+    if (!cfg.ownerConfigured) $('loginInfo').textContent = 'حساب المدير غير مفعّل: عيّن OWNER_USERNAME و OWNER_PASSWORD في متغيرات البيئة قبل التشغيل.';
+  } catch(e) {}
+}
 $('loginBtn').onclick = async ()=>{
-  const pw = $('pw').value;
-  const res = await fetch('/api/admin/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:pw})});
-  if(!res.ok){ $('loginErr').textContent='Wrong password.'; return; }
-  const data = await res.json(); token = data.token; localStorage.setItem('sc_admin_token', token);
-  $('loginErr').textContent=''; showDash();
+  const username = $('loginUser').value.trim(), pw = $('pw').value;
+  $('loginErr').textContent = '';
+  try {
+    const res = await fetch('/api/admin/login', { method:'POST', credentials:'include', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ username, password: pw }) });
+    const data = await res.json().catch(()=>({}));
+    if (!res.ok) { $('loginErr').textContent = errText(data.error); return; }
+    token = data.token || '';
+    $('pw').value = '';
+    showDash(data.user);
+  } catch(e) { $('loginErr').textContent = 'تعذر الاتصال بالسيرفر.'; }
 };
 $('pw').addEventListener('keydown', e=>{ if(e.key==='Enter') $('loginBtn').click(); });
-$('logoutBtn').onclick = ()=>{ token=''; localStorage.removeItem('sc_admin_token'); showLogin(); };
+$('loginUser').addEventListener('keydown', e=>{ if(e.key==='Enter') $('loginBtn').click(); });
+$('logoutBtn').onclick = async ()=>{
+  try { await api('/api/admin/logout', { method:'POST' }); } catch(e) {}
+  token = ''; showLogin();
+};
+$('registerBtn').onclick = async ()=>{
+  const msg = $('regMsg'); msg.className = 'err-msg'; msg.textContent = '';
+  try {
+    const res = await fetch('/api/admin/register', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ username:$('regUser').value.trim(), displayName:$('regName').value.trim(), password:$('regPw').value }) });
+    const data = await res.json().catch(()=>({}));
+    if (!res.ok) { msg.textContent = errText(data.error); return; }
+    msg.className = 'ok-msg'; msg.textContent = 'تم إرسال الطلب. بانتظار اعتماد المدير وتحديد الصلاحيات.';
+    $('regPw').value = '';
+  } catch(e) { msg.textContent = 'تعذر الاتصال بالسيرفر.'; }
+};
 
-let view='reports';
-$('tabReports').onclick=()=>{ view='reports'; $('tabReports').classList.add('active'); $('tabBans').classList.remove('active'); $('reportsView').hidden=false; $('bansView').hidden=true; $('statusFilter').hidden=false; loadReports(); };
-$('tabBans').onclick=()=>{ view='bans'; $('tabBans').classList.add('active'); $('tabReports').classList.remove('active'); $('reportsView').hidden=true; $('bansView').hidden=false; $('statusFilter').hidden=true; loadBans(); };
-$('refreshBtn').onclick=loadAll;
-$('statusFilter').onchange=loadReports;
+function setView(v){
+  view = v;
+  ['Reports','Bans','Mods','Audit'].forEach(t=>$('tab'+t).classList.remove('active'));
+  const map = { reports:'Reports', bans:'Bans', mods:'Mods', audit:'Audit' };
+  if (map[v]) $('tab'+map[v]).classList.add('active');
+  $('reportsView').hidden = v !== 'reports';
+  $('bansView').hidden = v !== 'bans';
+  $('modsView').hidden = v !== 'mods';
+  $('auditView').hidden = v !== 'audit';
+  $('statusFilter').hidden = !(v === 'reports' && can('viewReports'));
+  if (v === 'reports') loadReports();
+  else if (v === 'bans') loadBans();
+  else if (v === 'mods') loadModerators();
+  else if (v === 'audit') loadAudit();
+}
+$('tabReports').onclick = ()=>setView('reports');
+$('tabBans').onclick = ()=>setView('bans');
+$('tabMods').onclick = ()=>setView('mods');
+$('tabAudit').onclick = ()=>setView('audit');
+$('refreshBtn').onclick = loadAll;
+$('statusFilter').onchange = loadReports;
 
-async function loadAll(){ try{ await loadOverview(); if(view==='reports') await loadReports(); else await loadBans(); }catch(e){} }
+async function loadAll(){
+  if (!currentUser) return;
+  if (can('viewReports')) { try { await loadOverview(); } catch(e){} }
+  if (view === 'reports' && can('viewReports')) loadReports();
+  else if (view === 'bans') loadBans();
+  else if (view === 'mods' && isOwner()) loadModerators();
+  else if (view === 'audit' && isOwner()) loadAudit();
+}
 async function loadOverview(){
   const o = await api('/api/admin/overview');
   $('stOnline').textContent=o.online; $('stQueued').textContent=o.queued;
@@ -129,71 +301,218 @@ async function loadOverview(){
   $('stPending').textContent=o.reportsPending; $('stBans').textContent=o.bansActive;
 }
 async function loadReports(){
+  if (!can('viewReports')) {
+    $('reportsView').innerHTML = '<div class="card empty">ليست لديك صلاحية عرض البلاغات. اطلب من المدير تفعيل صلاحية «عرض البلاغات» لحسابك.</div>';
+    return;
+  }
   const st = $('statusFilter').value;
-  const list = await api('/api/admin/reports'+(st?'?status='+st:''));
+  let list;
+  try { list = await api('/api/admin/reports'+(st?'?status='+st:'')); } catch(e) { return; }
   const box = $('reportsView');
-  if(!list.length){ box.innerHTML='<div class="card empty">No reports 🎉</div>'; return; }
-  box.innerHTML='';
+  if (!list.length) { box.innerHTML = '<div class="card empty">لا توجد بلاغات 🎉</div>'; return; }
+  box.innerHTML = '';
   list.forEach(r=>{
     const [label,sev] = REASONS[r.reason] || [r.reason,''];
-    const card=document.createElement('div'); card.className='card';
-    const bansCount = null;
-    card.innerHTML = `
-      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-        <span class="chip ${sev}">${esc(label)}</span>
-        <span class="chip st-${esc(r.status)}">${esc(r.status)}</span>
-        <span style="color:var(--muted);font-size:12.5px">${esc(new Date(r.createdAt).toLocaleString())} · ${esc(r.source||'user')}</span>
-      </div>
-      <div style="margin-top:10px;font-size:13.5px;line-height:1.7">
-        <b>Reported:</b> <span class="mono">${esc(short(r.reportedVisitorId))}</span> (${esc(r.reportedCountry||'?')})<br>
-        <b>Reporter:</b> <span class="mono">${esc(short(r.reporterVisitorId))}</span> (${esc(r.reporterCountry||'?')})
-        ${r.details?'<br><b>Details:</b> '+esc(r.details):''}
-      </div>
-      ${r.transcript && r.transcript.length ? '<details style="margin-top:8px"><summary style="cursor:pointer;font-weight:700">Conversation evidence ('+r.transcript.length+' msgs)</summary><div class="transcript">'+
-        r.transcript.map(m=>'<div><span class="'+(m.from==='reported'?'rep':'')+'">'+(m.from==='reported'?'REPORTED':'reporter')+':</span> '+esc(m.text)+'</div>').join('')+'</div></details>' : '<div style="color:var(--muted);font-size:13px;margin-top:6px">No transcript snapshot.</div>'}
-      <div class="row-actions">
-        <button class="btn small danger" data-ban="24">Ban 24h</button>
-        <button class="btn small danger" data-ban="168">Ban 7 days</button>
-        <button class="btn small danger" data-ban="720">Ban 30 days</button>
-        <button class="btn small danger" data-ban="permanent">Ban permanent</button>
-        <button class="btn small" data-act="actioned">Mark actioned</button>
-        <button class="btn small" data-act="dismissed">Dismiss</button>
-      </div>`;
-    card.querySelectorAll('[data-ban]').forEach(b=>{
-      b.onclick=async()=>{
-        const v=b.dataset.ban;
-        await api('/api/admin/bans',{method:'POST',body:JSON.stringify({reportId:r.id, durationHours: v==='permanent'?null:Number(v), reason:'manual:'+r.reason})});
-        await api('/api/admin/reports/'+r.id,{method:'PATCH',body:JSON.stringify({status:'actioned'})});
-        loadAll();
+    const card = document.createElement('div'); card.className = 'card';
+    const canReview = can('reviewReports');
+    const canBanAny = can('banTemporary') || can('banPermanent');
+    card.innerHTML =
+      '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">' +
+        '<span class="chip '+sev+'">'+esc(label)+'</span>' +
+        '<span class="chip st-'+esc(r.status)+'">'+esc(r.status)+'</span>' +
+        '<span style="color:var(--muted);font-size:12.5px">'+esc(fmt(r.createdAt,'—'))+' · '+esc(r.source||'user')+'</span>' +
+        (r.reviewedBy ? '<span class="chip">راجعه: '+esc(r.reviewedBy)+'</span>' : '') +
+      '</div>' +
+      '<div style="margin-top:10px;font-size:13.5px;line-height:1.7">' +
+        '<b>المُبلَّغ عنه:</b> <span class="mono">'+esc(short(r.reportedVisitorId))+'</span> ('+esc(r.reportedCountry||'?')+')<br>' +
+        '<b>المُبلِّغ:</b> <span class="mono">'+esc(short(r.reporterVisitorId))+'</span> ('+esc(r.reporterCountry||'?')+')' +
+        (r.details ? '<br><b>تفاصيل البلاغ:</b> '+esc(r.details) : '') +
+        (r.adminNote ? '<br><b>ملاحظة المشرف:</b> '+esc(r.adminNote) : '') +
+      '</div>' +
+      (r.transcript && r.transcript.length
+        ? '<details style="margin-top:8px" open><summary style="cursor:pointer;font-weight:700">نص المحادثة كدليل ('+r.transcript.length+' رسالة) — راجعه قبل أي حظر</summary><div class="transcript">' +
+          r.transcript.map(m=>'<div><span class="'+(m.from==='reported'?'rep':'')+'">'+(m.from==='reported'?'المُبلَّغ عنه':'المُبلِّغ')+':</span> '+esc(m.text)+'</div>').join('') + '</div></details>'
+        : '<div style="color:var(--muted);font-size:13px;margin-top:6px">لا توجد نسخة محادثة مع هذا البلاغ.</div>') +
+      evidenceHTML(r.evidence, 'بيانات الشبكة والموقع للطرف المُبلَّغ عنه') +
+      '<div class="row-actions">' +
+        '<input type="text" placeholder="ملاحظة المراجعة (اختياري)" data-note style="flex:1;min-width:180px" '+(canReview?'':'disabled')+'>' +
+        '<button class="btn small" data-act="reviewed" '+(canReview?'':'disabled title="تحتاج صلاحية reviewReports"')+'>تمت المراجعة</button>' +
+        '<button class="btn small" data-act="dismissed" '+(canReview?'':'disabled title="تحتاج صلاحية reviewReports"')+'>رفض البلاغ</button>' +
+        '<button class="btn small" data-act="actioned" '+(canReview?'':'disabled title="تحتاج صلاحية reviewReports"')+'>تم الإجراء</button>' +
+      '</div>' +
+      '<div class="row-actions">' +
+        '<span style="font-weight:800;font-size:13px">حظر بعد المراجعة:</span>' +
+        durationSelect() +
+        '<button class="btn small danger" data-banbtn '+(canBanAny?'':'disabled title="تحتاج صلاحية حظر من المدير"')+'>تنفيذ الحظر</button>' +
+        (canBanAny ? '' : '<span style="font-size:12.5px;color:var(--muted)">ليست لديك صلاحية حظر — راجع البلاغ وحدّث حالته، والمدير يفعّل لك الحظر من إدارة المشرفين.</span>') +
+      '</div>';
+    card.querySelectorAll('[data-act]').forEach(b=>{
+      b.onclick = async ()=>{
+        const note = card.querySelector('[data-note]').value.trim();
+        try { await api('/api/admin/reports/'+r.id, { method:'PATCH', body: JSON.stringify({ status:b.dataset.act, adminNote: note || r.adminNote || '' }) }); loadAll(); }
+        catch(e){ alert(errText(e.message)); }
       };
     });
-    card.querySelectorAll('[data-act]').forEach(b=>{
-      b.onclick=async()=>{ await api('/api/admin/reports/'+r.id,{method:'PATCH',body:JSON.stringify({status:b.dataset.act})}); loadAll(); };
-    });
+    const banBtn = card.querySelector('[data-banbtn]');
+    if (banBtn) banBtn.onclick = async ()=>{
+      const dur = card.querySelector('[data-dur]').value;
+      if (!confirm('تأكيد حظر هذا الشخص لمدة ('+dur+') بعد مراجعة الدليل؟')) return;
+      try {
+        await api('/api/admin/reports/'+r.id+'/ban', { method:'POST', body: JSON.stringify({ duration: dur, reason:'manual:'+r.reason }) });
+        loadAll();
+      } catch(e){ alert(errText(e.message)); }
+    };
     box.appendChild(card);
   });
 }
 async function loadBans(){
-  const list = await api('/api/admin/bans');
   const box = $('bansView');
-  if(!list.length){ box.innerHTML='<div class="card empty">No bans recorded.</div>'; return; }
-  const now=Date.now();
-  let html='<div class="card"><table><thead><tr><th>Visitor</th><th>Reason</th><th>By</th><th>Until</th><th></th></tr></thead><tbody>';
-  list.sort((a,b)=>b.createdAt-a.createdAt).forEach(b=>{
-    const active = !b.until || b.until>now;
-    html += `<tr><td class="mono">${esc(short(b.visitorId))}<br><span style="color:var(--muted)">fp: ${esc((b.fpHash||'').slice(0,10))}</span></td>
-      <td>${esc(b.reason)}${b.reportId?'<br><span class="mono" style="color:var(--muted)">report '+esc(short(b.reportId))+'</span>':''}</td>
-      <td>${esc(b.createdBy)}</td><td>${active?esc(fmt(b.until)):'<span style="color:var(--muted)">expired</span>'}</td>
-      <td>${active?`<button class="btn small" data-unban="${esc(b.id)}">Unban</button>`:''}</td></tr>`;
+  let list;
+  try { list = await api('/api/admin/bans'); } catch(e) { return; }
+  const now = Date.now();
+  let h = '';
+  if (can('banTemporary') || can('banPermanent') || isOwner()) {
+    h += '<div class="card"><h2>حظر يدوي بكود الزائر</h2>' +
+      '<div class="form-grid">' +
+        '<div><label>كود الزائر (visitorId)</label><input id="manualVid" class="mono" style="width:100%"></div>' +
+        '<div><label>المدة</label>'+durationSelect()+'</div>' +
+        '<div><label>السبب (اختياري)</label><input id="manualReason" style="width:100%"></div>' +
+      '</div><div class="row-actions"><button class="btn danger" id="manualBanBtn">حظر الآن</button></div></div>';
+  }
+  if (!list.length) { box.innerHTML = h + '<div class="card empty">لا توجد حظور مسجلة.</div>'; if ($('manualBanBtn')) $('manualBanBtn').onclick = manualBan; return; }
+  h += '<div class="card"><table><thead><tr><th>الزائر</th><th>السبب</th><th>بواسطة</th><th>المدة / حتى</th><th>بيانات الشبكة</th><th></th></tr></thead><tbody>';
+  [...list].sort((a,b)=>b.createdAt-a.createdAt).forEach(b=>{
+    const active = !b.until || b.until > now;
+    h += '<tr><td class="mono">'+esc(short(b.visitorId))+'<br><span style="color:var(--muted)">fp: '+esc((b.fpHash||'').slice(0,10))+'</span></td>' +
+      '<td>'+esc(b.reason)+(b.reportId?'<br><span class="mono" style="color:var(--muted)">بلاغ '+esc(short(b.reportId))+'</span>':'')+'</td>' +
+      '<td>'+esc(b.createdBy)+(b.createdByRole?' <span class="chip">'+esc(b.createdByRole)+'</span>':'')+'</td>' +
+      '<td>'+esc(b.durationLabel||'')+'<br>'+(active?esc(fmt(b.until)):'<span style="color:var(--muted)">انتهى</span>')+'</td>' +
+      '<td>'+(b.evidence ? '<details><summary style="cursor:pointer;font-weight:700">عرض</summary>'+evidenceHTML(b.evidence,'بيانات الشبكة')+'</details>' : '<span style="color:var(--muted)">—</span>')+'</td>' +
+      '<td>'+(active && can('unban') ? '<button class="btn small" data-unban="'+esc(b.id)+'">فك الحظر</button>' : '')+'</td></tr>';
   });
-  html+='</tbody></table></div>';
-  box.innerHTML=html;
+  h += '</tbody></table></div>';
+  box.innerHTML = h;
+  if ($('manualBanBtn')) $('manualBanBtn').onclick = manualBan;
   box.querySelectorAll('[data-unban]').forEach(btn=>{
-    btn.onclick=async()=>{ await api('/api/admin/bans/'+btn.dataset.unban,{method:'DELETE'}); loadAll(); };
+    btn.onclick = async ()=>{
+      if (!confirm('فك حظر هذا الشخص؟')) return;
+      try { await api('/api/admin/bans/'+btn.dataset.unban, { method:'DELETE' }); loadAll(); } catch(e){ alert(errText(e.message)); }
+    };
   });
 }
-// boot: try stored token
-if(token){ api('/api/admin/overview').then(()=>showDash()).catch(()=>showLogin()); }
+async function manualBan(){
+  const vid = $('manualVid').value.trim();
+  if (!vid) { alert('اكتب كود الزائر أولاً.'); return; }
+  const durEl = document.querySelector('#bansView [data-dur]');
+  const dur = durEl ? durEl.value : '24h';
+  if (!confirm('تأكيد حظر الزائر لمدة ('+dur+')؟')) return;
+  try {
+    await api('/api/admin/bans', { method:'POST', body: JSON.stringify({ visitorId: vid, duration: dur, reason: $('manualReason').value.trim() || 'manual' }) });
+    loadAll();
+  } catch(e){ alert(errText(e.message)); }
+}
+function permChecksHTML(selected){
+  return PERMS.map(([p,l]) =>
+    '<label><input type="checkbox" data-perm="'+p+'" '+((selected && selected[p])?'checked':'')+'> <span>'+esc(l)+' <span class="mono" dir="ltr">('+p+')</span></span></label>'
+  ).join('');
+}
+async function loadModerators(){
+  const box = $('modsView');
+  let data;
+  try { data = await api('/api/admin/moderators'); } catch(e) { return; }
+  let h = '<div class="card"><h2>حساب المدير</h2>' +
+    '<b>'+esc(data.owner.displayName)+'</b> — <span class="mono" dir="ltr">'+esc(data.owner.username)+'</span> <span class="chip role-owner">مدير</span>' +
+    '<div style="color:var(--muted);font-size:13px;margin-top:6px">حسابك يُعرَّف من متغيرات البيئة (OWNER_USERNAME / OWNER_PASSWORD) وله كل الصلاحيات دائماً. لا توجد كلمة سر افتراضية.</div></div>';
+  h += '<div class="card"><h2>إنشاء حساب مشرف جديد</h2>' +
+    '<div class="form-grid">' +
+      '<div><label>اسم المستخدم</label><input id="newUser" dir="ltr" style="width:100%"></div>' +
+      '<div><label>الاسم المعروض</label><input id="newName" style="width:100%"></div>' +
+      '<div><label>كلمة السر (10 أحرف على الأقل)</label><input type="password" id="newPw" autocomplete="new-password" style="width:100%"></div>' +
+      '<div><label>الدور</label><select id="newRole" style="width:100%"><option value="moderator">مشرف</option><option value="senior">مشرف أول</option></select></div>' +
+    '</div>' +
+    '<label style="margin-top:12px">الصلاحيات</label><div class="perm-checks" id="newPerms">'+permChecksHTML(null)+'</div>' +
+    '<label style="display:flex;gap:8px;align-items:center;color:var(--primary);font-weight:600"><input type="checkbox" id="newActive" checked> تفعيل الحساب فوراً (بدون اعتماد لاحق)</label>' +
+    '<div class="row-actions"><button class="btn primary" id="createModBtn">إنشاء الحساب</button></div>' +
+    '<p id="modMsg" class="err-msg"></p></div>';
+  h += '<div class="card"><h2>حسابات المشرفين</h2>';
+  if (!data.moderators.length) h += '<div class="empty">لا توجد حسابات مشرفين بعد. أنشئ أول حساب من الأعلى.</div>';
+  else {
+    h += '<table><thead><tr><th>المستخدم</th><th>الدور والحالة</th><th>الصلاحيات</th><th>أُنشئ</th><th>آخر دخول</th><th>إجراءات</th></tr></thead><tbody>';
+    data.moderators.forEach(m=>{
+      const status = !m.approved ? '<span class="chip st-pending">قيد الانتظار — غير معتمد</span>' : (m.active ? '<span class="chip st-actioned">نشط</span>' : '<span class="chip st-dismissed">معطّل</span>');
+      const perms = PERMS.filter(([p])=>m.permissions && m.permissions[p]).map(([p])=>'<span class="chip" title="'+esc(PERM_LABEL[p])+'">'+esc(p)+'</span>').join(' ') || '<span style="color:var(--muted)">لا صلاحيات بعد</span>';
+      h += '<tr><td><b>'+esc(m.displayName)+'</b><br><span class="mono" dir="ltr">'+esc(m.username)+'</span></td>' +
+        '<td>'+esc(m.role==='senior'?'مشرف أول':'مشرف')+'<br>'+status+'</td>' +
+        '<td>'+perms+'<div class="edit-perms" hidden style="margin-top:8px"><div class="perm-checks">'+permChecksHTML(m.permissions)+'</div><button class="btn small primary" data-saveperms="'+esc(m.id)+'">حفظ الصلاحيات</button></div></td>' +
+        '<td>'+esc(fmt(m.createdAt,'—'))+'</td><td>'+esc(fmt(m.lastLoginAt,'—'))+'</td>' +
+        '<td><div class="row-actions" style="margin-top:0">' +
+          (!m.approved ? '<button class="btn small primary" data-approve="'+esc(m.id)+'">اعتماد</button>' : '') +
+          '<button class="btn small" data-toggleactive="'+esc(m.id)+'" data-active="'+(m.active?'1':'0')+'">'+(m.active?'تعطيل':'تفعيل')+'</button>' +
+          '<button class="btn small" data-editperms>تعديل الصلاحيات</button>' +
+          '<button class="btn small" data-resetpw="'+esc(m.id)+'">كلمة سر جديدة</button>' +
+          '<button class="btn small danger" data-delmod="'+esc(m.id)+'">حذف</button>' +
+        '</div></td></tr>';
+    });
+    h += '</tbody></table>';
+  }
+  h += '</div>';
+  box.innerHTML = h;
+  $('createModBtn').onclick = async ()=>{
+    const perms = {};
+    document.querySelectorAll('#newPerms [data-perm]').forEach(c=>perms[c.dataset.perm] = c.checked);
+    try {
+      await api('/api/admin/moderators', { method:'POST', body: JSON.stringify({
+        username: $('newUser').value.trim(), displayName: $('newName').value.trim(), password: $('newPw').value,
+        role: $('newRole').value, permissions: perms, active: $('newActive').checked, approved: $('newActive').checked
+      })});
+      loadModerators();
+    } catch(e){ $('modMsg').textContent = errText(e.message); }
+  };
+  box.querySelectorAll('[data-approve]').forEach(b=>b.onclick = async ()=>{
+    try { await api('/api/admin/moderators/'+b.dataset.approve+'/approve', { method:'POST', body: JSON.stringify({ approved:true, active:true }) }); loadModerators(); } catch(e){ alert(errText(e.message)); }
+  });
+  box.querySelectorAll('[data-toggleactive]').forEach(b=>b.onclick = async ()=>{
+    try { await api('/api/admin/moderators/'+b.dataset.toggleactive, { method:'PATCH', body: JSON.stringify({ active: b.dataset.active !== '1' }) }); loadModerators(); } catch(e){ alert(errText(e.message)); }
+  });
+  box.querySelectorAll('[data-delmod]').forEach(b=>b.onclick = async ()=>{
+    if (!confirm('حذف حساب هذا المشرف نهائياً؟')) return;
+    try { await api('/api/admin/moderators/'+b.dataset.delmod, { method:'DELETE' }); loadModerators(); } catch(e){ alert(errText(e.message)); }
+  });
+  box.querySelectorAll('[data-resetpw]').forEach(b=>b.onclick = async ()=>{
+    const pw = prompt('كلمة السر الجديدة (10 أحرف على الأقل):');
+    if (!pw) return;
+    try { await api('/api/admin/moderators/'+b.dataset.resetpw, { method:'PATCH', body: JSON.stringify({ password: pw }) }); alert('تم تغيير كلمة السر.'); } catch(e){ alert(errText(e.message)); }
+  });
+  box.querySelectorAll('[data-editperms]').forEach(b=>b.onclick = ()=>{
+    const panel = b.closest('tr').querySelector('.edit-perms');
+    panel.hidden = !panel.hidden;
+  });
+  box.querySelectorAll('[data-saveperms]').forEach(b=>b.onclick = async ()=>{
+    const perms = {};
+    b.closest('.edit-perms').querySelectorAll('[data-perm]').forEach(c=>perms[c.dataset.perm] = c.checked);
+    try { await api('/api/admin/moderators/'+b.dataset.saveperms, { method:'PATCH', body: JSON.stringify({ permissions: perms }) }); loadModerators(); } catch(e){ alert(errText(e.message)); }
+  });
+}
+async function loadAudit(){
+  const box = $('auditView');
+  let list;
+  try { list = await api('/api/admin/audit'); } catch(e) { return; }
+  if (!list.length) { box.innerHTML = '<div class="card empty">لا توجد إجراءات مسجلة بعد.</div>'; return; }
+  let h = '<div class="card"><h2>سجل إجراءات الإشراف</h2><table><thead><tr><th>الوقت</th><th>المستخدم</th><th>الإجراء</th><th>الهدف</th><th>تفاصيل</th></tr></thead><tbody>';
+  list.forEach(a=>{
+    h += '<tr><td>'+esc(fmt(a.at,'—'))+'</td><td>'+esc(a.actor)+' <span class="chip">'+esc(a.actorRole||'')+'</span></td><td class="mono" dir="ltr">'+esc(a.action)+'</td><td class="mono">'+esc(short(a.targetId))+'</td><td>'+esc(a.details||'')+'</td></tr>';
+  });
+  h += '</tbody></table></div>';
+  box.innerHTML = h;
+}
+// boot: restore session from cookie if present
+(async ()=>{
+  loadConfig();
+  try {
+    const res = await fetch('/api/admin/me', { credentials:'include' });
+    if (res.ok) { const data = await res.json(); showDash(data.user); }
+  } catch(e) {}
+})();
 </script>
 </body>
 </html>
