@@ -1,0 +1,33 @@
+StrangerChat — طريقة التشغيل
+==============================
+
+المتطلبات: Node.js (إصدار 18 أو أحدث) — نزّله من https://nodejs.org
+
+1) فك ضغط ملف stranger-chat.zip
+2) افتح نافذة Terminal / Command Prompt داخل مجلد stranger-chat
+3) لو مجلد node_modules مش موجود، نفّذ الأمر ده مرة واحدة:
+       npm install
+4) شغّل الموقع:
+       npm start
+   (أو: node server.js)
+
+5) افتح في المتصفح:
+       http://localhost:3000
+
+   - لوحة المشرفين:  http://localhost:3000/admin
+     كلمة السر الافتراضية: admin123  (غيّرها قبل النشر!)
+   - لتجربة شخصين: افتح نافذة عادية + نافذة Incognito/Private،
+     أو أضف ?id=alice1 و ?id=bob2 لنهاية الرابط في نافذتين.
+
+تغيير كلمة سر الأدمن وملح الحظر (Ban Salt):
+   Windows (PowerShell):
+       $env:ADMIN_PASSWORD="your-password"; $env:BAN_SALT="random-long-salt"; npm start
+   Linux / macOS:
+       ADMIN_PASSWORD=your-password BAN_SALT=random-long-salt npm start
+
+التفاصيل الكاملة (القواعد، العقوبات، النشر) في ملف README.md
+
+---
+Requirements: Node.js 18+ — https://nodejs.org
+Unzip, run "npm install" once (only if node_modules is missing), then "npm start",
+open http://localhost:3000 — admin at /admin (default password: admin123, change it!).
