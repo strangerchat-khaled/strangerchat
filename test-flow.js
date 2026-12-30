@@ -83,8 +83,8 @@ const join = (s, vid, country = 'EG') => s.emit('joinQueue', {
 
   // admin API
   const login = await fetch(BASE + '/api/admin/login', {
-    method: 'POST', headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ password: process.env.ADMIN_PASSWORD || 'admin123' })
+    method: 'POST', headers: { 'Content-Type': 'application/json', 'x-sc-admin': '1' },
+    body: JSON.stringify({ username: process.env.OWNER_USERNAME || 'owner', password: process.env.OWNER_PASSWORD || process.env.ADMIN_PASSWORD || '' })
   }).then(r => r.json());
   check('admin login', !!login.token);
   const reports = await fetch(BASE + '/api/admin/reports', { headers: { Authorization: 'Bearer ' + login.token } }).then(r => r.json());

@@ -6,7 +6,8 @@
   "scripts": {
     "start": "node server.js",
     "dev": "node server.js",
-    "test:flow": "node test-flow.js"
+    "test:flow": "node test-flow.js",
+    "test:admin": "node test-admin.js"
   },
   "license": "MIT",
   "dependencies": {

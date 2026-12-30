@@ -14,20 +14,21 @@ StrangerChat — طريقة التشغيل
 5) افتح في المتصفح:
        http://localhost:3000
 
-   - لوحة المشرفين:  http://localhost:3000/admin
-     كلمة السر الافتراضية: admin123  (غيّرها قبل النشر!)
+   - لوحة المشرفين:  http://localhost:3000/admin  (اكتب /admin في نهاية الرابط يدوياً — الرابط مش معروض في الموقع)
+     الدخول بحساب المدير اللي هتعيّنه في متغيرات البيئة تحت. مفيش أي كلمة سر افتراضية.
    - لتجربة شخصين: افتح نافذة عادية + نافذة Incognito/Private،
      أو أضف ?id=alice1 و ?id=bob2 لنهاية الرابط في نافذتين.
 
-تغيير كلمة سر الأدمن وملح الحظر (Ban Salt):
+حساب المدير وملح الحظر ومفتاح تشفير أدلة البلاغات (لازم تتعيّن قبل التشغيل — مفيش قيم افتراضية):
    Windows (PowerShell):
-       $env:ADMIN_PASSWORD="your-password"; $env:BAN_SALT="random-long-salt"; npm start
+       $env:OWNER_USERNAME="your-name"; $env:OWNER_PASSWORD="your-password"; $env:BAN_SALT="random-long-salt"; $env:EVIDENCE_ENCRYPTION_KEY="another-random-secret"; npm start
    Linux / macOS:
-       ADMIN_PASSWORD=your-password BAN_SALT=random-long-salt npm start
+       OWNER_USERNAME=your-name OWNER_PASSWORD=your-password BAN_SALT=random-long-salt EVIDENCE_ENCRYPTION_KEY=another-random-secret npm start
+   بعد الدخول من /admin تقدر تنشئ حسابات مشرفين وتحدد صلاحياتهم من تبويب «المشرفون».
 
 التفاصيل الكاملة (القواعد، العقوبات، النشر) في ملف README.md
 
 ---
 Requirements: Node.js 18+ — https://nodejs.org
 Unzip, run "npm install" once (only if node_modules is missing), then "npm start",
-open http://localhost:3000 — admin at /admin (default password: admin123, change it!).
+open http://localhost:3000 — admin console at /admin (type it manually; log in with the OWNER_USERNAME/OWNER_PASSWORD you set in the environment — there is no default password).
