@@ -36,6 +36,7 @@ try {
   if (fs.existsSync(DB_PATH)) db = JSON.parse(fs.readFileSync(DB_PATH, 'utf8'));
 } catch (e) { console.error('DB load failed, starting fresh:', e.message); }
 if (!db.counters || db.counters.date !== todayKey()) db.counters = { chatsToday: 0, date: todayKey() };
+if (!Array.isArray(db.letters)) db.letters = []; // Next letters (7-day expiry)
 
 let saveTimer = null;
 function saveDb() {
@@ -166,6 +167,47 @@ const io = new Server(server, { cors: { origin: '*' } });
 app.use(express.json({ limit: '256kb' }));
 app.use(express.static(path.join(__dirname, 'public')));
 
+// ---- Next letters (leave a letter for the next stranger; pass it on or keep it)
+function pruneLetters() {
+  const cut = Date.now() - 7 * 24 * 3600e3;
+  const before = db.letters.length;
+  db.letters = db.letters.filter(l => l.createdAt >= cut);
+  if (db.letters.length !== before) saveDb();
+}
+function takeNextLetter(visitorId) {
+  pruneLetters();
+  const pool = db.letters.filter(l => l.authorVisitorId !== visitorId && !(l.seenBy || []).includes(visitorId));
+  if (!pool.length) return null;
+  const letter = pool[Math.floor(Math.random() * pool.length)];
+  letter.seenBy = letter.seenBy || []; letter.seenBy.push(visitorId); saveDb();
+  return letter;
+}
+const publicLetter = l => l ? ({ id: l.id, text: l.text, country: l.country, createdAt: l.createdAt }) : null;
+app.post('/api/letters', (req, res) => {
+  const { visitorId, text, countryCode } = req.body || {};
+  let clean = String(text || '').slice(0, 1000).trim();
+  if (!visitorId || !clean) return res.status(400).json({ error: 'empty' });
+  if (hasPersonalData(clean)) return res.status(400).json({ error: 'personal_data' });
+  clean = censorProfanity(clean).text;
+  const cc = /^[A-Z]{2}$/.test(String(countryCode || '').toUpperCase()) ? String(countryCode).toUpperCase() : 'XX';
+  const letter = { id: crypto.randomUUID(), authorVisitorId: String(visitorId).slice(0,80), text: clean, country: cc, createdAt: Date.now(), seenBy: [String(visitorId).slice(0,80)] };
+  db.letters.push(letter); saveDb();
+  res.json({ ok: true, id: letter.id });
+});
+app.get('/api/letters/next', (req, res) => {
+  res.json({ letter: publicLetter(takeNextLetter(String(req.query.visitorId || ''))) });
+});
+app.post('/api/letters/:id/pass', (req, res) => {
+  const vid = String((req.body || {}).visitorId || '');
+  const l = db.letters.find(x => x.id === req.params.id);
+  if (l) { l.seenBy = l.seenBy || []; if (!l.seenBy.includes(vid)) l.seenBy.push(vid); saveDb(); }
+  res.json({ letter: publicLetter(takeNextLetter(vid)) });
+});
+app.post('/api/letters/:id/keep', (req, res) => {
+  db.letters = db.letters.filter(x => x.id !== req.params.id); saveDb();
+  res.json({ ok: true });
+});
+
 app.get('/api/stats', (req, res) => {
   rollDay();
   res.json({ online: io.engine.clientsCount, queued: queue.length, chatsToday: db.counters.chatsToday });
@@ -236,13 +278,13 @@ const queue = [];                 // socketIds waiting
 const users = new Map();          // socketId -> user
 const rooms = new Map();          // roomId -> room
 const lastRoomBySocket = new Map(); // socketId -> {roomId, partnerVisitorId, endedAt} (allows post-chat reports)
-const recentPartners = new Map(); // visitorId -> Set(visitorId) last partners (memory)
+const recentPartners = new Map(); // visitorId -> Map(partnerVisitorId -> pairedAt) (memory; prevents instant re-match loops only)
 
 function rememberPair(aVid, bVid) {
   for (const [x, y] of [[aVid, bVid], [bVid, aVid]]) {
-    if (!recentPartners.has(x)) recentPartners.set(x, new Set());
-    const s = recentPartners.get(x); s.add(y);
-    if (s.size > 20) s.delete(s.values().next().value);
+    if (!recentPartners.has(x)) recentPartners.set(x, new Map());
+    const s = recentPartners.get(x); s.set(y, Date.now());
+    if (s.size > 20) s.delete(s.keys().next().value);
   }
 }
 function isBlockedBetween(aVid, bVid) {
@@ -260,7 +302,8 @@ function canPair(a, b) {
   if (!a || !b || a.socketId === b.socketId) return false;
   if (a.visitorId && a.visitorId === b.visitorId) return false; // same browser/tab identity
   if (isBlockedBetween(a.visitorId, b.visitorId)) return false;
-  if ((recentPartners.get(a.visitorId) || new Set()).has(b.visitorId)) return false;
+  const pairedAt = (recentPartners.get(a.visitorId) || new Map()).get(b.visitorId);
+  if (pairedAt && Date.now() - pairedAt < 2 * 60e3) return false; // no instant re-match after a skip (2 min)
   // Same-country preference is a "try first" rule, enforced in pass 1 of tryMatch.
   return true;
 }
@@ -293,7 +336,7 @@ function tryMatch() {
 function createRoom(a, b) {
   removeFromQueue(a.socketId); removeFromQueue(b.socketId);
   const roomId = crypto.randomUUID();
-  const room = { id: roomId, a: a.socketId, b: b.socketId, aVid: a.visitorId, bVid: b.visitorId, createdAt: Date.now(), game: null, linkStrikes: { a: 0, b: 0 } };
+  const room = { id: roomId, a: a.socketId, b: b.socketId, aVid: a.visitorId, bVid: b.visitorId, createdAt: Date.now(), game: null, linkStrikes: { a: 0, b: 0 }, wrote: { a: false, b: false } };
   rooms.set(roomId, room);
   a.roomId = roomId; b.roomId = roomId;
   rememberPair(a.visitorId, b.visitorId);
@@ -433,6 +476,7 @@ io.on('connection', (socket) => {
     }
     const { text: censored, hit } = censorProfanity(text);
     if (hit) u.strikes++;
+    if (!ctx.room.wrote[ctx.side]) { ctx.room.wrote[ctx.side] = true; emitWrote(ctx.room); }
     io.to(ctx.partnerId).emit('message', { text: censored, ts: now, id: crypto.randomUUID() });
     socket.emit('messageAck', { id: crypto.randomUUID(), ts: now });
   });
@@ -503,6 +547,25 @@ io.on('connection', (socket) => {
     handleReport(socket, data, false);
   });
 
+  // ---- Keep in touch (only once both have written, like the original)
+  socket.on('keepTouchRequest', () => {
+    const ctx = partnerOf(socket);
+    if (!ctx || !(ctx.room.wrote.a && ctx.room.wrote.b)) return;
+    io.to(ctx.partnerId).emit('keepTouchRequested');
+  });
+  socket.on('keepTouchAccept', () => {
+    const ctx = partnerOf(socket);
+    if (!ctx || !(ctx.room.wrote.a && ctx.room.wrote.b)) return;
+    const aU = users.get(ctx.room.a), bU = users.get(ctx.room.b);
+    io.to(ctx.room.a).emit('friendAdded', { partnerVisitorId: ctx.room.bVid, partnerCountry: bU ? bU.country : 'XX', partnerShowCountry: bU ? bU.showCountry : true });
+    io.to(ctx.room.b).emit('friendAdded', { partnerVisitorId: ctx.room.aVid, partnerCountry: aU ? aU.country : 'XX', partnerShowCountry: aU ? aU.showCountry : true });
+  });
+  socket.on('keepTouchDecline', () => {
+    const ctx = partnerOf(socket);
+    if (!ctx) return;
+    io.to(ctx.partnerId).emit('keepTouchDeclined');
+  });
+
   // ------------------------------------------------------------ games
   socket.on('gameInvite', (data = {}) => {
     const ctx = partnerOf(socket); if (!ctx) return;
@@ -543,6 +606,10 @@ io.on('connection', (socket) => {
   });
 });
 
+function emitWrote(room) {
+  io.to(room.a).emit('wroteState', { you: room.wrote.a, partner: room.wrote.b });
+  io.to(room.b).emit('wroteState', { you: room.wrote.b, partner: room.wrote.a });
+}
 function broadcastStats() {
   io.emit('stats', { online: io.engine.clientsCount, queued: queue.length });
 }
